@@ -13136,7 +13136,7 @@
   "rounds": null,
   "source": "quintoandar",
   "title": "Apartamento em Jardim Paulista",
-  "total_monthly": 14633.0,
+  "total_monthly": 15754.0,
   "url": "https://www.quintoandar.com.br/imovel/895783294"
  },
  "quintoandar:aluguel:895783482": {
@@ -62900,7 +62900,7 @@
   "geo_approx": true,
   "id": "2922875644",
   "lat": -23.574,
-  "lon": -46.658,
+  "lon": -46.657,
   "neighborhood": "Jardim Paulista",
   "occupied": null,
   "parking": 2,
@@ -83148,8 +83148,8 @@
   "furnished": null,
   "geo_approx": false,
   "id": "2924833536",
-  "lat": -23.561277,
-  "lon": -46.671378,
+  "lat": -23.561271,
+  "lon": -46.671383,
   "neighborhood": "Cerqueira César",
   "occupied": null,
   "parking": 1,
