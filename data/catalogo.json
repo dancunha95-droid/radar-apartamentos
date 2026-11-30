@@ -56,7 +56,7 @@
   "rounds": null,
   "source": "quintoandar",
   "title": "Apartamento em Cerqueira César",
-  "total_monthly": 5147.0,
+  "total_monthly": 5231.0,
   "url": "https://www.quintoandar.com.br/imovel/892787858"
  },
  "quintoandar:aluguel:892789942": {
@@ -6508,6 +6508,36 @@
   "title": "Apartamento em Consolação",
   "total_monthly": 9436.0,
   "url": "https://www.quintoandar.com.br/imovel/894705027"
+ },
+ "quintoandar:aluguel:894718758": {
+  "address": "Rua Peixoto Gomide",
+  "air_conditioning": null,
+  "appraisal": null,
+  "area": 86.0,
+  "auction_kind": null,
+  "bbq": null,
+  "bedrooms": 2,
+  "business": "aluguel",
+  "condo": null,
+  "extra": "",
+  "financing": null,
+  "floor": null,
+  "free_view": true,
+  "furnished": false,
+  "geo_approx": false,
+  "id": "894718758",
+  "lat": -23.5564952,
+  "lon": -46.6557849,
+  "neighborhood": "Jardim Paulista",
+  "occupied": null,
+  "parking": 0,
+  "pool": null,
+  "price": null,
+  "rounds": null,
+  "source": "quintoandar",
+  "title": "Apartamento em Jardim Paulista",
+  "total_monthly": 5040.0,
+  "url": "https://www.quintoandar.com.br/imovel/894718758"
  },
  "quintoandar:aluguel:894729591": {
   "address": "Rua Pamplona",
@@ -14696,7 +14726,7 @@
   "rounds": null,
   "source": "quintoandar",
   "title": "Apartamento em Jardim Paulista",
-  "total_monthly": 11951.0,
+  "total_monthly": 10963.0,
   "url": "https://www.quintoandar.com.br/imovel/895840133"
  },
  "quintoandar:aluguel:895841022": {
@@ -22364,8 +22394,8 @@
   "furnished": null,
   "geo_approx": true,
   "id": "2887472886",
-  "lat": -23.563,
-  "lon": -46.658,
+  "lat": -23.56,
+  "lon": -46.661,
   "neighborhood": "Jardim Paulista",
   "occupied": null,
   "parking": 2,
@@ -22375,7 +22405,7 @@
   "source": "zap",
   "title": "",
   "total_monthly": 54700.0,
-  "url": "https://www.zapimoveis.com.br/imovel/aluguel-cobertura-4-quartos-com-cozinha-jardim-america-zona-sul-sao-paulo-sp-430m2-id-2887472886/"
+  "url": "https://www.zapimoveis.com.br/imovel/aluguel-cobertura-4-quartos-jardim-america-zona-sul-sao-paulo-sp-430m2-id-2887472886/"
  },
  "zap:aluguel:2887572186": {
   "address": "Rua Bela Cintra 2123",
@@ -24553,8 +24583,8 @@
   "furnished": true,
   "geo_approx": false,
   "id": "2899671874",
-  "lat": -23.563348,
-  "lon": -46.665683,
+  "lat": -23.562499,
+  "lon": -46.665057,
   "neighborhood": "Cerqueira César",
   "occupied": null,
   "parking": 2,
@@ -25513,8 +25543,8 @@
   "furnished": null,
   "geo_approx": false,
   "id": "2904009698",
-  "lat": -23.560675,
-  "lon": -46.661463,
+  "lat": -23.559921,
+  "lon": -46.661816,
   "neighborhood": "Jardim Paulista",
   "occupied": null,
   "parking": 3,
@@ -48521,18 +48551,18 @@
   "furnished": null,
   "geo_approx": true,
   "id": "2920884133",
-  "lat": -23.562,
-  "lon": -46.656,
+  "lat": -23.568,
+  "lon": -46.662,
   "neighborhood": "Jardim Paulista",
   "occupied": null,
   "parking": 1,
   "pool": null,
-  "price": 21956.0,
+  "price": 22000.0,
   "rounds": null,
   "source": "zap",
   "title": "",
-  "total_monthly": 24263.0,
-  "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-jardim-paulista-zona-sul-sao-paulo-sp-115m2-id-2920884133/"
+  "total_monthly": 24307.0,
+  "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-espaco-gourmet-jardim-paulista-zona-sul-sao-paulo-sp-115m2-id-2920884133/"
  },
  "zap:aluguel:2920967803": {
   "address": "Rua Saint Hilaire 145",
@@ -49697,12 +49727,12 @@
   "occupied": null,
   "parking": 1,
   "pool": null,
-  "price": 6986.0,
+  "price": 7000.0,
   "rounds": null,
   "source": "zap",
   "title": "",
-  "total_monthly": 9075.0,
-  "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-jardim-paulista-zona-sul-sao-paulo-sp-130m2-id-2921284086/"
+  "total_monthly": 9089.0,
+  "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-varanda-jardim-paulista-zona-sul-sao-paulo-sp-130m2-id-2921284086/"
  },
  "zap:aluguel:2921286450": {
   "address": "Rua Joaquim Antunes 199",
@@ -52252,7 +52282,7 @@
   "source": "zap",
   "title": "",
   "total_monthly": 17980.0,
-  "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-com-cozinha-americana-jardim-america-zona-sul-sao-paulo-sp-140m2-id-2921929751/"
+  "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-com-cozinha-jardim-america-zona-sul-sao-paulo-sp-140m2-id-2921929751/"
  },
  "zap:aluguel:2921931776": {
   "address": "Alameda Lorena",
@@ -55907,11 +55937,11 @@
   "occupied": null,
   "parking": 2,
   "pool": "predio",
-  "price": 9980.0,
+  "price": 10000.0,
   "rounds": null,
   "source": "zap",
   "title": "",
-  "total_monthly": 13680.0,
+  "total_monthly": 13700.0,
   "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-piscina-jardim-paulista-zona-sul-sao-paulo-sp-180m2-id-2922599063/"
  },
  "zap:aluguel:2922599891": {
@@ -63170,7 +63200,7 @@
   "geo_approx": true,
   "id": "2922875644",
   "lat": -23.574,
-  "lon": -46.658,
+  "lon": -46.657,
   "neighborhood": "Jardim Paulista",
   "occupied": null,
   "parking": 2,
@@ -79739,7 +79769,7 @@
   "source": "zap",
   "title": "",
   "total_monthly": 25700.0,
-  "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-4-quartos-com-closet-jardim-america-zona-sul-sao-paulo-sp-230m2-id-2924368918/"
+  "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-4-quartos-jardim-america-zona-sul-sao-paulo-sp-230m2-id-2924368918/"
  },
  "zap:aluguel:2924368922": {
   "address": "Rua Peixoto Gomide 1613",
@@ -79758,7 +79788,7 @@
   "furnished": null,
   "geo_approx": true,
   "id": "2924368922",
-  "lat": -23.565,
+  "lat": -23.566,
   "lon": -46.662,
   "neighborhood": "Jardim Paulista",
   "occupied": null,
@@ -79769,7 +79799,7 @@
   "source": "zap",
   "title": "",
   "total_monthly": 70243.0,
-  "url": "https://www.zapimoveis.com.br/imovel/aluguel-cobertura-3-quartos-com-closet-jardim-america-zona-sul-sao-paulo-sp-600m2-id-2924368922/"
+  "url": "https://www.zapimoveis.com.br/imovel/aluguel-cobertura-3-quartos-com-sala-de-jantar-jardim-america-zona-sul-sao-paulo-sp-600m2-id-2924368922/"
  },
  "zap:aluguel:2924376381": {
   "address": "",
@@ -80718,8 +80748,8 @@
   "furnished": null,
   "geo_approx": true,
   "id": "2924526476",
-  "lat": -23.569,
-  "lon": -46.663,
+  "lat": -23.562,
+  "lon": -46.656,
   "neighborhood": "Jardim Paulista",
   "occupied": null,
   "parking": 2,
@@ -80898,8 +80928,8 @@
   "furnished": null,
   "geo_approx": true,
   "id": "2924542540",
-  "lat": -23.568,
-  "lon": -46.656,
+  "lat": -23.56,
+  "lon": -46.665,
   "neighborhood": "Jardim Paulista",
   "occupied": null,
   "parking": 2,
