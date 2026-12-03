@@ -276,14 +276,14 @@
   "rent_basis": "total",
   "groups": {
    "aluguel|Jardim Paulista": {
-    "n": 1055,
-    "ppm2": 94.59,
-    "price": 10300
+    "n": 1062,
+    "ppm2": 94.51,
+    "price": 10000
    },
    "aluguel|Outros na área": {
     "n": 492,
-    "ppm2": 116.18,
-    "price": 15000
+    "ppm2": 115.62,
+    "price": 15100
    }
   }
  }
