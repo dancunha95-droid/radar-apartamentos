@@ -552,7 +552,7 @@
   "extra": "",
   "financing": null,
   "floor": null,
-  "free_view": null,
+  "free_view": true,
   "furnished": true,
   "geo_approx": false,
   "id": "892854901",
@@ -566,7 +566,7 @@
   "rounds": null,
   "source": "quintoandar",
   "title": "Apartamento em Jardim Paulista",
-  "total_monthly": 10203.0,
+  "total_monthly": 9995.0,
   "url": "https://www.quintoandar.com.br/imovel/892854901"
  },
  "quintoandar:aluguel:892857609": {
@@ -13436,7 +13436,7 @@
   "rounds": null,
   "source": "quintoandar",
   "title": "Apartamento em Itaim Bibi",
-  "total_monthly": 6837.0,
+  "total_monthly": 7812.0,
   "url": "https://www.quintoandar.com.br/imovel/895770618"
  },
  "quintoandar:aluguel:895773443": {
@@ -25004,8 +25004,8 @@
   "furnished": null,
   "geo_approx": false,
   "id": "2893960359",
-  "lat": -23.560959,
-  "lon": -46.651608,
+  "lat": -23.55921,
+  "lon": -46.6522,
   "neighborhood": "Jardim Paulista",
   "occupied": null,
   "parking": 1,
@@ -27384,7 +27384,7 @@
   "source": "zap",
   "title": "",
   "total_monthly": 12600.0,
-  "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-area-de-servico-jardim-europa-zona-oeste-sao-paulo-sp-121m2-id-2905510259/"
+  "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-cozinha-jardim-europa-zona-oeste-sao-paulo-sp-121m2-id-2905510259/"
  },
  "zap:aluguel:2905619027": {
   "address": "Alameda Franca",
@@ -30313,7 +30313,7 @@
   "geo_approx": true,
   "id": "2914200235",
   "lat": -23.563,
-  "lon": -46.67,
+  "lon": -46.671,
   "neighborhood": "Cerqueira César",
   "occupied": null,
   "parking": 3,
@@ -48772,7 +48772,7 @@
   "source": "zap",
   "title": "",
   "total_monthly": 5626.0,
-  "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-jardim-paulista-zona-sul-sao-paulo-sp-92m2-id-2920423948/"
+  "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-com-cozinha-jardim-paulista-zona-sul-sao-paulo-sp-92m2-id-2920423948/"
  },
  "zap:aluguel:2920430921": {
   "address": "Alameda Joaquim Eugênio de Lima 961",
@@ -76555,11 +76555,11 @@
   "occupied": null,
   "parking": 3,
   "pool": "predio",
-  "price": 14970.0,
+  "price": 15000.0,
   "rounds": null,
   "source": "zap",
   "title": "",
-  "total_monthly": 19099.0,
+  "total_monthly": 19129.0,
   "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-4-quartos-com-piscina-jardim-paulista-zona-sul-sao-paulo-sp-209m2-id-2923626633/"
  },
  "zap:aluguel:2923630346": {
@@ -82465,11 +82465,11 @@
   "occupied": null,
   "parking": 1,
   "pool": null,
-  "price": 10978.0,
+  "price": 11000.0,
   "rounds": null,
   "source": "zap",
   "title": "",
-  "total_monthly": 12938.0,
+  "total_monthly": 12960.0,
   "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-mobiliado-jardim-paulista-zona-sul-sao-paulo-sp-100m2-id-2924466697/"
  },
  "zap:aluguel:2924478650": {
@@ -82940,7 +82940,7 @@
   "geo_approx": true,
   "id": "2924529604",
   "lat": -23.563,
-  "lon": -46.67,
+  "lon": -46.671,
   "neighborhood": "Cerqueira César",
   "occupied": null,
   "parking": 3,
@@ -85320,7 +85320,7 @@
   "source": "zap",
   "title": "",
   "total_monthly": 13863.0,
-  "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-area-de-servico-jardim-paulista-zona-sul-sao-paulo-sp-122m2-id-2924817408/"
+  "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-cozinha-jardim-paulista-zona-sul-sao-paulo-sp-122m2-id-2924817408/"
  },
  "zap:aluguel:2924830985": {
   "address": "Rua Haddock Lobo 1175",
@@ -95599,8 +95599,8 @@
   "furnished": null,
   "geo_approx": false,
   "id": "2925428423",
-  "lat": -23.566988,
-  "lon": -46.65479,
+  "lat": -23.567107,
+  "lon": -46.654694,
   "neighborhood": "Jardim Paulista",
   "occupied": null,
   "parking": 2,
@@ -96570,7 +96570,7 @@
   "source": "zap",
   "title": "",
   "total_monthly": 13060.0,
-  "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-ar-condicionado-jardim-paulista-zona-sul-sao-paulo-sp-130m2-id-2925469016/"
+  "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-cozinha-jardim-paulista-zona-sul-sao-paulo-sp-130m2-id-2925469016/"
  },
  "zap:aluguel:2925473943": {
   "address": "Rua da Consolação",
@@ -96661,6 +96661,36 @@
   "title": "",
   "total_monthly": 22200.0,
   "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-academia-jardim-paulista-zona-sul-sao-paulo-sp-258m2-id-2925475173/"
+ },
+ "zap:aluguel:2925476319": {
+  "address": "Rua José Maria Lisboa",
+  "air_conditioning": null,
+  "appraisal": null,
+  "area": 167.0,
+  "auction_kind": null,
+  "bbq": null,
+  "bedrooms": 3,
+  "business": "aluguel",
+  "condo": 2478.0,
+  "extra": "",
+  "financing": null,
+  "floor": null,
+  "free_view": null,
+  "furnished": null,
+  "geo_approx": true,
+  "id": "2925476319",
+  "lat": -23.569,
+  "lon": -46.656,
+  "neighborhood": "Jardim Paulista",
+  "occupied": null,
+  "parking": 1,
+  "pool": null,
+  "price": 6800.0,
+  "rounds": null,
+  "source": "zap",
+  "title": "",
+  "total_monthly": 9278.0,
+  "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-area-de-servico-jardim-paulista-zona-sul-sao-paulo-sp-167m2-id-2925476319/"
  },
  "zap:aluguel:2925476762": {
   "address": "Rua Peixoto Gomide",
@@ -97890,7 +97920,7 @@
   "source": "zap",
   "title": "",
   "total_monthly": 7727.0,
-  "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-com-acesso-24-horas-jardim-paulista-zona-sul-sao-paulo-sp-160m2-id-2925626681/"
+  "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-com-despensa-jardim-paulista-zona-sul-sao-paulo-sp-160m2-id-2925626681/"
  },
  "zap:aluguel:2925627181": {
   "address": "Rua Barão de Capanema",
@@ -97945,11 +97975,11 @@
   "occupied": null,
   "parking": 1,
   "pool": "predio",
-  "price": 8982.0,
+  "price": 9000.0,
   "rounds": null,
   "source": "zap",
   "title": "",
-  "total_monthly": 10782.0,
+  "total_monthly": 10800.0,
   "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-mobiliado-jardim-paulista-zona-sul-sao-paulo-sp-90m2-id-2925627437/"
  },
  "zap:aluguel:2925640016": {
@@ -98303,7 +98333,7 @@
   "lon": -46.657,
   "neighborhood": "Jardim Paulista",
   "occupied": null,
-  "parking": 2,
+  "parking": 1,
   "pool": null,
   "price": 11000.0,
   "rounds": null,
@@ -100051,5 +100081,35 @@
   "title": "",
   "total_monthly": 13500.0,
   "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-piscina-jardim-america-zona-sul-sao-paulo-sp-216m2-id-2925928610/"
+ },
+ "zap:aluguel:2925944654": {
+  "address": "Rua Susano",
+  "air_conditioning": true,
+  "appraisal": null,
+  "area": 165.0,
+  "auction_kind": null,
+  "bbq": null,
+  "bedrooms": 3,
+  "business": "aluguel",
+  "condo": 6400.0,
+  "extra": "",
+  "financing": null,
+  "floor": null,
+  "free_view": null,
+  "furnished": null,
+  "geo_approx": true,
+  "id": "2925944654",
+  "lat": -23.578,
+  "lon": -46.67,
+  "neighborhood": "Jardim Paulista",
+  "occupied": null,
+  "parking": 3,
+  "pool": "predio",
+  "price": 20000.0,
+  "rounds": null,
+  "source": "zap",
+  "title": "",
+  "total_monthly": 26400.0,
+  "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-piscina-itaim-bibi-zona-sul-sao-paulo-sp-165m2-id-2925944654/"
  }
 }
