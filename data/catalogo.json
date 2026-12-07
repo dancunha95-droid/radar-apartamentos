@@ -7076,7 +7076,7 @@
   "rounds": null,
   "source": "quintoandar",
   "title": "Apartamento em Itaim Bibi",
-  "total_monthly": 11701.0,
+  "total_monthly": 11077.0,
   "url": "https://www.quintoandar.com.br/imovel/894870214"
  },
  "quintoandar:aluguel:894876103": {
@@ -12716,7 +12716,7 @@
   "rounds": null,
   "source": "quintoandar",
   "title": "Apartamento em Itaim Bibi",
-  "total_monthly": 10398.0,
+  "total_monthly": 11826.0,
   "url": "https://www.quintoandar.com.br/imovel/895730167"
  },
  "quintoandar:aluguel:895730678": {
@@ -15746,7 +15746,7 @@
   "rounds": null,
   "source": "quintoandar",
   "title": "Apartamento em Itaim Bibi",
-  "total_monthly": 8485.0,
+  "total_monthly": 9420.0,
   "url": "https://www.quintoandar.com.br/imovel/895844320"
  },
  "quintoandar:aluguel:895845757": {
@@ -20867,7 +20867,7 @@
   "geo_approx": true,
   "id": "2837897627",
   "lat": -23.565,
-  "lon": -46.669,
+  "lon": -46.668,
   "neighborhood": "Cerqueira César",
   "occupied": null,
   "parking": 1,
@@ -34693,7 +34693,7 @@
   "geo_approx": true,
   "id": "2917814145",
   "lat": -23.571,
-  "lon": -46.661,
+  "lon": -46.662,
   "neighborhood": "Jardim Paulista",
   "occupied": null,
   "parking": 1,
@@ -50343,7 +50343,7 @@
   "bbq": "predio",
   "bedrooms": 2,
   "business": "aluguel",
-  "condo": 1500.0,
+  "condo": 1600.0,
   "extra": "",
   "financing": null,
   "floor": null,
@@ -50357,7 +50357,7 @@
   "occupied": null,
   "parking": 2,
   "pool": "predio",
-  "price": 3800.0,
+  "price": 3700.0,
   "rounds": null,
   "source": "zap",
   "title": "",
@@ -50403,7 +50403,7 @@
   "bbq": "predio",
   "bedrooms": 2,
   "business": "aluguel",
-  "condo": 1300.0,
+  "condo": 1500.0,
   "extra": "",
   "financing": null,
   "floor": null,
@@ -50417,7 +50417,7 @@
   "occupied": null,
   "parking": 2,
   "pool": "predio",
-  "price": 4000.0,
+  "price": 3800.0,
   "rounds": null,
   "source": "zap",
   "title": "",
@@ -68313,15 +68313,15 @@
   "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-cerqueira-cesar-zona-oeste-sao-paulo-sp-128m2-id-2922956841/"
  },
  "zap:aluguel:2922961243": {
-  "address": "",
+  "address": "Alameda Jaú",
   "air_conditioning": true,
   "appraisal": null,
   "area": 90.0,
   "auction_kind": null,
   "bbq": null,
-  "bedrooms": 1,
+  "bedrooms": 2,
   "business": "aluguel",
-  "condo": 1400.0,
+  "condo": 1410.0,
   "extra": "",
   "financing": null,
   "floor": null,
@@ -68339,8 +68339,8 @@
   "rounds": null,
   "source": "zap",
   "title": "",
-  "total_monthly": 6900.0,
-  "url": "https://www.zapimoveis.com.br/imovel/aluguel-cobertura-1-quarto-mobiliado-jardim-paulista-zona-sul-sao-paulo-sp-90m2-id-2922961243/"
+  "total_monthly": 6910.0,
+  "url": "https://www.zapimoveis.com.br/imovel/aluguel-cobertura-2-quartos-mobiliado-jardim-paulista-zona-sul-sao-paulo-sp-90m2-id-2922961243/"
  },
  "zap:aluguel:2922961354": {
   "address": "Alameda Jaú",
@@ -73901,7 +73901,7 @@
   "bbq": null,
   "bedrooms": 2,
   "business": "aluguel",
-  "condo": 1535.0,
+  "condo": 1545.0,
   "extra": "",
   "financing": null,
   "floor": null,
@@ -73919,7 +73919,7 @@
   "rounds": null,
   "source": "zap",
   "title": "",
-  "total_monthly": 7735.0,
+  "total_monthly": 7745.0,
   "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-com-salao-de-festas-jardim-paulista-zona-sul-sao-paulo-sp-79m2-id-2923397449/"
  },
  "zap:aluguel:2923403540": {
@@ -87106,7 +87106,7 @@
   "financing": null,
   "floor": null,
   "free_view": null,
-  "furnished": null,
+  "furnished": true,
   "geo_approx": true,
   "id": "2924899580",
   "lat": -23.576,
@@ -87120,7 +87120,7 @@
   "source": "zap",
   "title": "",
   "total_monthly": 20029.0,
-  "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-ar-condicionado-itaim-bibi-zona-sul-sao-paulo-sp-188m2-id-2924899580/"
+  "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-mobiliado-itaim-bibi-zona-sul-sao-paulo-sp-188m2-id-2924899580/"
  },
  "zap:aluguel:2924912198": {
   "address": "Rua Bela Cintra",
@@ -89059,8 +89059,8 @@
   "furnished": null,
   "geo_approx": true,
   "id": "2925175072",
-  "lat": -23.569,
-  "lon": -46.662,
+  "lat": -23.562,
+  "lon": -46.656,
   "neighborhood": "Jardim Paulista",
   "occupied": null,
   "parking": 1,
