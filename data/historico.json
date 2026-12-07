@@ -341,11 +341,11 @@
   "groups": {
    "aluguel|Outros na área": {
     "n": 477,
-    "ppm2": 116.11,
+    "ppm2": 116.5,
     "price": 15600
    },
    "aluguel|Jardim Paulista": {
-    "n": 1063,
+    "n": 1061,
     "ppm2": 95.04,
     "price": 10000
    }
