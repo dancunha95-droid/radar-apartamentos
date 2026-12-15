@@ -462,5 +462,21 @@
     "price": 11000
    }
   }
+ },
+ {
+  "date": "2026-12-15",
+  "rent_basis": "total",
+  "groups": {
+   "aluguel|Outros na área": {
+    "n": 458,
+    "ppm2": 117.72,
+    "price": 16500
+   },
+   "aluguel|Jardim Paulista": {
+    "n": 1012,
+    "ppm2": 96.4,
+    "price": 11000
+   }
+  }
  }
 ]
