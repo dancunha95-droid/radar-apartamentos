@@ -1,8 +1,8 @@
 # Anúncios atuais dentro dos critérios
 
-Atualizado em 19/12/2026 15:38 UTC · 484 anúncios. Orçamento: compra até sem limite, aluguel até R$ 12.000/mês. Critérios em [`config.yaml`](config.yaml).
+Atualizado em 19/12/2026 20:01 UTC · 481 anúncios. Orçamento: compra até sem limite, aluguel até R$ 12.000/mês. Critérios em [`config.yaml`](config.yaml).
 
-## Aluguel (484)
+## Aluguel (481)
 
 | Bairro | Área | Preço | Quartos | Fonte | Link |
 |---|---|---|---|---|---|
@@ -14,7 +14,6 @@ Atualizado em 19/12/2026 15:38 UTC · 484 anúncios. Orçamento: compra até sem
 | Jardim Paulista | 110 m² | R$ 4.713/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/892785990) |
 | Jardim Paulista | 70 m² | R$ 4.832/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-flat-2-quartos-mobiliado-jardim-paulista-zona-sul-sao-paulo-sp-70m2-id-2927417364/) |
 | Itaim Bibi | 84 m² | R$ 4.886/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895803403) |
-| Cerqueira César | 100 m² | R$ 5.032/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/893274484) |
 | Jardim Paulista | 86 m² | R$ 5.040/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/894718758) |
 | Jardim Paulista | 80 m² | R$ 5.190/mês | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/892813250) |
 | Jardim Paulista | 120 m² | R$ 5.235/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-academia-jardim-paulista-zona-sul-sao-paulo-sp-120m2-id-2927361260/) |
@@ -30,10 +29,9 @@ Atualizado em 19/12/2026 15:38 UTC · 484 anúncios. Orçamento: compra até sem
 | Jardim Paulista | 70 m² | R$ 5.680/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-flat-2-quartos-com-piscina-jardim-paulista-zona-sul-sao-paulo-sp-70m2-id-2926640428/) |
 | Jardim Paulista | 70 m² | R$ 5.700/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-flat-2-quartos-mobiliado-jardim-paulista-zona-sul-sao-paulo-sp-70m2-id-2927417371/) |
 | Jardim Paulista | 70 m² | R$ 5.702/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-flat-2-quartos-mobiliado-jardim-paulista-zona-sul-sao-paulo-sp-70m2-id-2926639249/) |
-| Jardim Paulista | 73 m² | R$ 5.768/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-com-area-de-lazer-jardim-paulista-zona-sul-sao-paulo-sp-73m2-id-2928014674/) |
+| Jardim Paulista | 73 m² | R$ 5.768/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-com-sala-grande-jardim-paulista-zona-sul-sao-paulo-sp-73m2-id-2928014674/) |
 | Jardim Paulista | 70 m² | R$ 5.820/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-flat-2-quartos-mobiliado-jardim-paulista-zona-sul-sao-paulo-sp-70m2-id-2926635501/) |
 | Jardim Paulista | 92 m² | R$ 5.886/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/893362668) |
-| Cerqueira César | 100 m² | R$ 5.995/mês | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895532921) |
 | Jardim Paulista | 70 m² | R$ 6.000/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-flat-2-quartos-mobiliado-jardim-paulista-zona-sul-sao-paulo-sp-70m2-id-2926638766/) |
 | Jardim Paulista | 70 m² | R$ 6.001/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-com-interfone-jardim-paulista-zona-sul-sao-paulo-sp-70m2-id-2926513322/) |
 | Jardim Paulista | 95 m² | R$ 6.004/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-acesso-24-horas-jardim-paulista-zona-sul-sao-paulo-sp-95m2-id-2925278593/) |
@@ -64,7 +62,7 @@ Atualizado em 19/12/2026 15:38 UTC · 484 anúncios. Orçamento: compra até sem
 | Jardim Europa | 75 m² | R$ 6.550/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-flat-2-quartos-mobiliado-itaim-bibi-zona-sul-sao-paulo-sp-75m2-id-2928150119/) |
 | Jardim Paulista | 110 m² | R$ 6.551/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/892850560) |
 | Jardim Paulista | 93 m² | R$ 6.558/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895540563) |
-| Jardim Paulista | 104 m² | R$ 6.560/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-com-salao-de-festas-jardim-paulista-zona-sul-sao-paulo-sp-104m2-id-2926954555/) |
+| Jardim Paulista | 104 m² | R$ 6.560/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-com-jardim-jardim-paulista-zona-sul-sao-paulo-sp-104m2-id-2926954555/) |
 | Jardim Paulista | 100 m² | R$ 6.600/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-flat-2-quartos-jardim-america-zona-sul-sao-paulo-sp-100m2-id-2923741534/) |
 | Jardim Paulista | 100 m² | R$ 6.600/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-flat-2-quartos-com-interfone-jardim-america-zona-sul-sao-paulo-sp-100m2-id-2923721593/) |
 | Jardim Paulista | 70 m² | R$ 6.640/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/892841638) |
@@ -149,7 +147,6 @@ Atualizado em 19/12/2026 15:38 UTC · 484 anúncios. Orçamento: compra até sem
 | Consolação | 100 m² | R$ 7.789/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895742081) |
 | Jardim Paulista | 76 m² | R$ 7.814/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/893329016) |
 | Jardim Paulista | 115 m² | R$ 7.821/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/893909622) |
-| Jardim Paulista | 93 m² | R$ 7.827/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/894453033) |
 | Jardim Paulista | 89 m² | R$ 7.842/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/892882784) |
 | Jardim Paulista | 77 m² | R$ 7.844/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/893213265) |
 | Jardim Paulista | 98 m² | R$ 7.867/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-jardim-paulista-zona-sul-sao-paulo-sp-98m2-id-2924790901/) |
@@ -168,7 +165,7 @@ Atualizado em 19/12/2026 15:38 UTC · 484 anúncios. Orçamento: compra até sem
 | Jardim Paulista | 124 m² | R$ 8.156/mês | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/894107002) |
 | Jardim Paulista | 70 m² | R$ 8.162/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895540655) |
 | Cerqueira César | 81 m² | R$ 8.171/mês | 1 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-1-quarto-mobiliado-jardim-america-zona-sul-sao-paulo-sp-81m2-id-2906900936/) |
-| Jardim Paulista | 105 m² | R$ 8.183/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-jardim-paulista-zona-sul-sao-paulo-sp-105m2-id-2924628018/) |
+| Jardim Paulista | 105 m² | R$ 8.183/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-armario-embutido-jardim-paulista-zona-sul-sao-paulo-sp-105m2-id-2924628018/) |
 | Jardim Paulista | 98 m² | R$ 8.183/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-jardim-paulista-zona-sul-sao-paulo-sp-98m2-id-2924187302/) |
 | Jardim Paulista | 145 m² | R$ 8.200/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-jardim-paulista-zona-sul-sao-paulo-sp-145m2-id-2927966142/) |
 | Itaim Bibi | 90 m² | R$ 8.205/mês | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/893287636) |
@@ -185,6 +182,7 @@ Atualizado em 19/12/2026 15:38 UTC · 484 anúncios. Orçamento: compra até sem
 | Jardim Paulista | 109 m² | R$ 8.324/mês | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/893022980) |
 | Jardim Paulista | 99 m² | R$ 8.355/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/892841680) |
 | Jardim Paulista | 117 m² | R$ 8.363/mês | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895648797) |
+| Jardim Paulista | 93 m² | R$ 8.388/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/894453033) |
 | Jardim Paulista | 110 m² | R$ 8.396/mês | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/894801815) |
 | Jardim Paulista | 110 m² | R$ 8.397/mês | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/894141527) |
 | Jardim Paulista | 95 m² | R$ 8.408/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895894659) |
@@ -213,6 +211,7 @@ Atualizado em 19/12/2026 15:38 UTC · 484 anúncios. Orçamento: compra até sem
 | Jardim Paulista | 173 m² | R$ 8.750/mês | 4 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/894778299) |
 | Itaim Bibi | 98 m² | R$ 8.774/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895741053) |
 | Jardim Paulista | 100 m² | R$ 8.791/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-jardim-paulista-zona-sul-sao-paulo-sp-100m2-id-2921900786/) |
+| Itaim Bibi | 101 m² | R$ 8.794/mês | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895942857) |
 | Jardim Paulista | 116 m² | R$ 8.800/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-jardim-paulista-zona-sul-sao-paulo-sp-116m2-id-2926652330/) |
 | Jardim Paulista | 80 m² | R$ 8.800/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-jardim-paulista-zona-sul-sao-paulo-sp-80m2-id-2923519273/) |
 | Itaim Bibi | 70 m² | R$ 8.823/mês | 1 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895634950) |
@@ -340,7 +339,6 @@ Atualizado em 19/12/2026 15:38 UTC · 484 anúncios. Orçamento: compra até sem
 | Jardim Paulista | 123 m² | R$ 10.387/mês | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/894816484) |
 | Jardim Paulista | 243 m² | R$ 10.439/mês | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895165265) |
 | Itaim Bibi | 98 m² | R$ 10.445/mês | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895846181) |
-| Cerqueira César | 90 m² | R$ 10.450/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-mobiliado-cerqueira-cesar-centro-sao-paulo-sp-90m2-id-2927594828/) |
 | Jardim Paulista | 103 m² | R$ 10.469/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-jardim-paulista-zona-sul-sao-paulo-sp-103m2-id-2924656763/) |
 | Jardim Paulista | 103 m² | R$ 10.469/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-jardim-paulista-zona-sul-sao-paulo-sp-103m2-id-2923499881/) |
 | Jardim Paulista | 146 m² | R$ 10.470/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-academia-jardim-paulista-zona-sul-sao-paulo-sp-146m2-id-2927624750/) |
@@ -379,6 +377,7 @@ Atualizado em 19/12/2026 15:38 UTC · 484 anúncios. Orçamento: compra até sem
 | Jardim Paulista | 155 m² | R$ 10.800/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-jardim-paulista-zona-sul-sao-paulo-sp-155m2-id-2924248813/) |
 | Jardim Paulista | 155 m² | R$ 10.800/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-armario-embutido-jardim-paulista-zona-sul-sao-paulo-sp-155m2-id-2923126717/) |
 | Jardim Paulista | 130 m² | R$ 10.818/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-jardim-paulista-zona-sul-sao-paulo-sp-130m2-id-2927531964/) |
+| Jardim Paulista | 111 m² | R$ 10.827/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-armario-embutido-jardim-paulista-zona-sul-sao-paulo-sp-111m2-id-2893960359/) |
 | Jardim Paulista | 112 m² | R$ 10.856/mês | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/892802020) |
 | Cerqueira César | 120 m² | R$ 10.870/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-piscina-jardim-america-zona-sul-sao-paulo-sp-120m2-id-2922449768/) |
 | Jardim Paulista | 105 m² | R$ 10.871/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-jardim-america-zona-sul-sao-paulo-sp-105m2-id-2912419849/) |
@@ -405,12 +404,10 @@ Atualizado em 19/12/2026 15:38 UTC · 484 anúncios. Orçamento: compra até sem
 | Itaim Bibi | 110 m² | R$ 11.100/mês | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895808634) |
 | Jardim Paulista | 180 m² | R$ 11.103/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-piso-de-madeira-jardim-america-zona-sul-sao-paulo-sp-180m2-id-2916052280/) |
 | Itaim Bibi | 110 m² | R$ 11.129/mês | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/893560171) |
-| Jardim Paulista | 126 m² | R$ 11.130/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-mobiliado-jardim-paulista-zona-sul-sao-paulo-sp-126m2-id-2925481740/) |
 | Jardim Paulista | 187 m² | R$ 11.150/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-jardim-america-zona-sul-sao-paulo-sp-187m2-id-2921917904/) |
 | Jardim Paulista | 85 m² | R$ 11.150/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-com-academia-jardim-america-zona-sul-sao-paulo-sp-85m2-id-2907096633/) |
 | Jardim Paulista | 100 m² | R$ 11.151/mês | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895834401) |
 | Jardim Paulista | 98 m² | R$ 11.166/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/894163969) |
-| Jardim Paulista | 90 m² | R$ 11.173/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-jardim-paulista-zona-sul-sao-paulo-sp-90m2-id-2914906548/) |
 | Jardim Paulista | 150 m² | R$ 11.200/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-jardim-america-zona-sul-sao-paulo-sp-150m2-id-2922297127/) |
 | Jardim Paulista | 160 m² | R$ 11.240/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-zelador-jardim-paulista-zona-sul-sao-paulo-sp-160m2-id-2922162659/) |
 | Jardim Paulista | 150 m² | R$ 11.250/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-jardim-jardim-paulista-zona-sul-sao-paulo-sp-150m2-id-2924652590/) |
@@ -435,7 +432,7 @@ Atualizado em 19/12/2026 15:38 UTC · 484 anúncios. Orçamento: compra até sem
 | Jardim Paulista | 180 m² | R$ 11.454/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-com-acesso-24-horas-jardim-paulista-zona-sul-sao-paulo-sp-180m2-id-2927377314/) |
 | Jardim Paulista | 185 m² | R$ 11.454/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-jardim-paulista-zona-sul-sao-paulo-sp-185m2-id-2927372708/) |
 | Jardim Paulista | 185 m² | R$ 11.454/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-com-armario-de-cozinha-jardim-america-zona-sul-sao-paulo-sp-185m2-id-2926890519/) |
-| Jardim Paulista | 71 m² | R$ 11.454/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-com-closet-jardim-paulista-zona-sul-sao-paulo-sp-71m2-id-2927687628/) |
+| Jardim Paulista | 71 m² | R$ 11.454/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-jardim-paulista-zona-sul-sao-paulo-sp-71m2-id-2927687628/) |
 | Jardim Paulista | 185 m² | R$ 11.454/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-com-armario-de-cozinha-jardim-paulista-zona-sul-sao-paulo-sp-185m2-id-2927023673/) |
 | Jardim Paulista | 185 m² | R$ 11.454/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-elevador-jardim-paulista-zona-sul-sao-paulo-sp-185m2-id-2926269806/) |
 | Jardim Paulista | 185 m² | R$ 11.454/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-com-moveis-planejados-jardim-paulista-zona-sul-sao-paulo-sp-185m2-id-2925834809/) |

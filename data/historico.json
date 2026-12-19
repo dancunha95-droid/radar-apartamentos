@@ -533,12 +533,12 @@
   "groups": {
    "aluguel|Jardim Paulista": {
     "n": 960,
-    "ppm2": 100.19,
+    "ppm2": 100.03,
     "price": 12000
    },
    "aluguel|Outros na área": {
-    "n": 467,
-    "ppm2": 118.01,
+    "n": 465,
+    "ppm2": 118.63,
     "price": 16500
    }
   }
