@@ -1134,3 +1134,252 @@ def test_furnished_and_ac_requirements(tmp_path):
     c = Config.load(cfg)
     assert c.require_furnished and c.require_ac
 
+
+
+# --- 20/12: piscina, ofurô ou jacuzzi no próprio apartamento -------------------------------------------------------
+# Frases tiradas das descrições reais do ZAP (sondagem de 20/12) e variações: (descrição, é cobertura, esperado).
+WATER_CASES = [('Cobertura com 241m², 3 dormitórios sendo 3 suítes e 4 vagas. O imovel possui piscina, churrasqueira, forno de pizza, lareira.\n'
+  'Coberturas para alugar com 3 quartos e Piscina, 241 m² por R$ 16.800,00 na Zona Sul em Vila Nova Conceição. Entre em contato com Olimpia House!',
+  True,
+  ['piscina privativa']),
+ ('Conta ainda com sauna úmida e infraestrutura pronta para instalação de uma jacuzzi, caso o futuro morador deseje. Suíte master com varanda '
+  'privativa, closet e um banheiro espaçoso equipado com uma sofisticada banheira de hidromassagem, perfeita para relaxar. O condomínio oferece '
+  'completa infraestrutura de lazer e segurança, incluindo piscina, espaço gourmet.',
+  True,
+  []),
+ ('Imóvel com ar condicionado em todos os cômodos, piscina privativa e churrasqueira individual. O prédio possui garagem para visitas, área de lazer '
+  'com churrasqueira',
+  True,
+  ['piscina privativa']),
+ ('Cobertura triplex para locação, 250m² de área privativa, 2 suítes, 3 vagas de garagem, rooftop privativo com piscina, espaço gourmet.\n'
+  '\n'
+  'Condomínio completo: Piscina e Solarium, Playground, Área fitness, Espaço gourmet, Bicicletário, Sala de jogos, Sauna, Spa/Ofurô, Bikes',
+  True,
+  ['piscina privativa']),
+ ('O terraço reúne piscina com hidromassagem e vista aberta da cidade.\n'
+  '\n'
+  'A área íntima ocupa o piso inferior, com suíte master, closets senhor e senhora, banheira, sala íntima. Edifício boutique com piscina e academia. '
+  '-\n'
+  'Coberturas na Zona Sul em Vila Nova Conceição para alugar com mobiliados, 306 m² por R$ 95.000,',
+  True,
+  ['piscina privativa']),
+ ('esta cobertura à venda e para alugar no Jardim Paulista, em São Paulo, fica no Studio Oliveira Dias, com piscina e academia no condomínio, e está '
+  'pronta. O Studio Oliveira Dias tem piscina para os fins de semana, academia para o treino sem sair do prédio e salão de festas',
+  True,
+  []),
+ ('Área de lazer com, piscina, churrasqueira, playground, jardim e salão de festas.', True, []),
+ ('O Galerie des Arts, de 1997, tem piscina, sauna, academia, quadra de squash e salão de festas. A cobertura fica na Rua Itacema', True, []),
+ ('amplo salão com ar condicionado reverse, terraço com boa piscina, churrasqueira, forno.\n'
+  'Prédio com recuo, jardim, salão de festas, quadra, piscina, churrasqueira.',
+  True,
+  ['piscina privativa']),
+ ('Piso superior espaço Ampla com churrasqueira, forno de pizza e piscina, amplo living com lareira, Lavabo com chuveiro, para servir a piscina\n'
+  'Na área externa : Piscina aquecida Forno de Pizza',
+  True,
+  ['piscina privativa']),
+ ('a propriedade se destaca por seu terraço privativo com piscina, paisagismo exuberante', True, ['piscina privativa']),
+ ('o condomínio conta com uma quadra de squash, uma sauna seca, um solarium e um spa, permitindo que os moradores se exercitem', False, []),
+ ('Características do Condomínio: salão de festa, area de lazer, piscina adulto, jardim, sauna, hidromassagem, salão gourmet', False, []),
+ ('o edifício oferece: recepção, área social, elevadores, sala de ginástica e piscina coberta.', False, []),
+ ('excelente infraestrutura de lazer, incluindo espaço gourmet, piscina aquecida com raia, solarium, sauna', False, []),
+ ('Cobertura duplex com terraço, churrasqueira e ofurô. Vista livre.', True, ['ofurô']),
+ ('Apartamento garden com quintal, deck com jacuzzi aquecida e 2 vagas', False, ['jacuzzi']),
+ ('Lazer completo: piscina com deck, ofurô, sauna e academia', False, []),
+ ('3 suítes, sendo a master com closet e banheira de hidromassagem. Varanda gourmet.', False, []),
+ ('Suíte master com jacuzzi e closet', False, []),
+ ('Cobertura com 2 suítes, terraço com jacuzzi e churrasqueira', True, ['jacuzzi']),
+ ('Sem piscina. Não possui ofurô.', True, []),
+ ('Linda cobertura duplex com piscina e churrasqueira, 3 vagas', True, ['piscina privativa']),
+ ('Apartamento de 2 quartos com piscina e academia', False, []),
+ ('Spa privativo com hidromassagem no terraço', True, ['spa privativo']),
+ ('Terraço com hidro e churrasqueira', True, ['hidromassagem na área externa']),
+ ('Andar inteiro, Área Boma: 1.609,96 m2', False, []),
+ ('Cobertura no Edifício Maison, com terraço e piscina aquecida', True, ['piscina privativa']),
+ ('Condomínio com piscina na cobertura, academia e spa', False, []),
+ ('Lazer no rooftop com piscina, spa e academia', False, []),
+ ('Lazer privativo no rooftop: piscina e ofurô', True, ['piscina privativa', 'ofurô']),
+ ('Cobertura duplex em prédio com lazer completo, piscina, sauna e quadra', True, []),
+ ('Varanda com ofurô e vista para o parque', False, ['ofurô']),
+ ('Apartamento com 120m², 2 suítes, jacuzzi, varanda gourmet', False, []),
+ ('Studio mobiliado. Prédio com piscina, jacuzzi e sauna no rooftop.', False, [])]
+
+
+def test_water_in_unit_from_description():
+    from imoveis import details
+    for text, penthouse, expected in WATER_CASES:
+        assert details.water(text, penthouse) == expected, text[:80]
+    assert details.water(None) == [] and details.water("") == []
+    assert details.water_label("apto", "ofurô") == "piscina privativa · ofurô"
+    assert details.water_label("predio", "") is None and details.water_label(None, None) is None
+    assert details.water_label("apto", "piscina privativa") == "piscina privativa"       # sem repetir
+
+
+def test_zap_detail_description_and_penthouse(tmp_path):
+    """API de detalhe devolve a descrição em JSON; PENTHOUSE marca cobertura; com água exigida, lê todas as coberturas."""
+    import copy
+    from imoveis import details
+
+    class R:
+        def __init__(self, code, body):
+            self.status_code, self._body, self.text = code, body, json.dumps(body)
+
+        def json(self):
+            return self._body
+
+    calls = []
+
+    class FakeHttp:
+        def get_once(self, url, **kw):
+            return self.get(url, **kw)
+
+        def get(self, url, params=None, headers=None, **kw):
+            calls.append((url, dict(params or {})))
+            if url.endswith("/v2/listing/429"):
+                return R(429, {})
+            if url.endswith("/v2/listing/77"):
+                return R(200, {"listing": {"id": "77", "description": "Cobertura com terraço e ofurô"}})
+            if "/v2/listing/" in url:
+                return R(200, {})                                             # id desconhecido: sem resposta útil
+            if params.get("unitTypesV3") == "PENTHOUSE":
+                return R(200, {"search": {"totalCount": 1, "result": {"listings": [pent]}}})
+            return R(200, {"search": {"totalCount": 1, "result": {"listings": [ZAP_ITEM]}}})
+
+    pent = copy.deepcopy(ZAP_ITEM)
+    pent["listing"].update(id="88", unitTypes=["PENTHOUSE"])
+    assert grupozap.parse_listing(pent, "zap", "aluguel").penthouse is True
+    assert grupozap.parse_listing(ZAP_ITEM, "zap", "aluguel").penthouse is None
+    assert grupozap.fetch_description(FakeHttp(), "zap", "77") == "Cobertura com terraço e ofurô"
+    assert calls[-1][0] == "https://glue-api.zapimoveis.com.br/v2/listing/77"
+    assert grupozap.fetch_description(FakeHttp(), "vivareal", "1") is None
+    with pytest.raises(grupozap.RateLimited):
+        grupozap.fetch_description(FakeHttp(), "zap", "429")
+    L = Listing("zap", "77", "https://z/77", "aluguel", penthouse=True)
+    assert details.water(details.fetch_description(FakeHttp(), L), True) == ["ofurô"]
+    assert details.fetch_description(FakeHttp(), Listing("quintoandar", "1", "https://q/1", "aluguel")) is None
+
+    grupozap._working_rung.clear(); grupozap._page_size.clear(); grupozap._sort.clear()
+    base = Config(neighborhoods=["Vila Nova Conceição"], min_area=100, businesses=["aluguel"])
+    assert {l.id for l in grupozap.fetch(FakeHttp(), base, "zap")} == {"2712345678"}
+    wet = Config(neighborhoods=["Vila Nova Conceição"], min_area=100, businesses=["aluguel"], require_water=True)
+    assert {l.id for l in grupozap.fetch(FakeHttp(), wet, "zap")} == {"2712345678", "88"}
+    assert {l.id for l in grupozap.fetch(FakeHttp(), wet, "vivareal")} == {"2712345678"}   # Viva Real repete o estoque
+    cfg = tmp_path / "c.yaml"
+    cfg.write_text("bairros: [Jardim Paulista]\navisos:\n  exigir_agua_no_apto: true\n  descricoes_por_coleta: 40\n", encoding="utf-8")
+    c = Config.load(cfg)
+    assert c.require_water and c.desc_budget == 40 and not Config(neighborhoods=["X"]).require_water
+
+
+def _water_cycle(tmp_path, monkeypatch, cfg, texts):
+    from imoveis import dashboard, details
+    monkeypatch.setattr(app, "STATE", tmp_path / "state.json")
+    monkeypatch.setattr(app, "CURRENT", tmp_path / "anuncios.json")
+    monkeypatch.setattr(app, "REPORT", tmp_path / "ANUNCIOS.md")
+    monkeypatch.setattr(dashboard, "CATALOG", tmp_path / "catalogo.json")
+    monkeypatch.setattr(dashboard, "HISTORY", tmp_path / "historico.json")
+    monkeypatch.setattr(dashboard, "OUTPUT", tmp_path / "dados.json")
+    monkeypatch.setattr(app.Config, "load", classmethod(lambda c: cfg))
+    monkeypatch.setattr(app.Http, "__init__", lambda self, *a, **k: None)
+    read = []
+    monkeypatch.setattr(details, "fetch_description", lambda http, l: (read.append(l.id), texts.get(l.id))[1])
+    sent = []
+    monkeypatch.setattr(app.Notifier, "send", lambda self, subj, items, footer="": sent.append((subj, items)))
+    return sent, read
+
+
+def test_alerts_require_water_in_unit(tmp_path, monkeypatch):
+    """Só avisa com água no apartamento; descrição ainda não lida espera na fila; quem já estava no ar ganha aviso próprio."""
+    cfg = Config(neighborhoods=["Itaim Bibi"], min_area=70, max_rent=20_000, alert_min_area=90, immediate=("aluguel",),
+                 require_water=True, desc_budget=10)
+    texts = {"z0": "Apartamento reformado, condomínio com piscina", "z1": "Cobertura duplex, terraço com ofurô e churrasqueira",
+             "z2": "Suíte master com banheira de hidromassagem. Prédio com piscina.", "z3": None, "z5": "Varanda com jacuzzi"}
+    sent, read = _water_cycle(tmp_path, monkeypatch, cfg, texts)
+
+    def Z(i, **k):
+        return Listing("zap", f"z{i}", f"https://z/z{i}", "aluguel", neighborhood="Itaim Bibi", address=f"Rua {chr(65 + i)} 1",
+                       area=120 + i, price=10_000 + i, total_monthly=12_000 + i, bedrooms=3, **k)
+    Q = lambda i, pool: Listing("quintoandar", f"q{i}", f"https://q/q{i}", "aluguel", neighborhood="Itaim Bibi", address=f"Av {i}",
+                                area=130 + i, price=9_000 + i, total_monthly=11_000 + i, bedrooms=2, pool=pool)
+    first = {"zap": [Z(0), Z(5)], "quintoandar": [Q(0, "predio")]}
+    second = {"zap": [Z(0), Z(5), Z(1, penthouse=True), Z(2), Z(3)], "quintoandar": [Q(0, "predio"), Q(1, "apto"), Q(2, "predio")]}
+    batches = iter([first, second, second, second])
+    monkeypatch.setattr(app, "collect", lambda c, s: (next(batches), {}))
+
+    app.run()                                           # carga inicial: z5 já estava no ar e a descrição diz jacuzzi
+    urls = lambda prefix: " ".join(t for s, items in sent if s.startswith(prefix) for t, _ in items)
+    assert "https://z/z5" in urls("💧") and "https://z/z0" not in urls("💧") and "💧 Jacuzzi" in urls("💧")
+    assert set(read) == {"z0", "z5"}
+    sent.clear(); read.clear(); app.run()               # novos: z1 (ofurô) e q1 (piscina privativa do portal) avisam
+    new = urls("🏠")
+    assert "https://z/z1" in new and "https://q/q1" in new and "💧 Ofurô" in new and "💧 Piscina privativa" in new
+    assert all(u not in new for u in ("https://z/z2", "https://z/z3", "https://q/q2", "https://z/z0"))
+    assert set(read) == {"z1", "z2", "z3"}             # z0 e z5 já lidos; QuintoAndar não tem descrição
+    state = json.loads((tmp_path / "state.json").read_text())
+    assert state["agua_fila"] == ["zap:aluguel:z3"] and state["seen"]["zap:aluguel:z3"]["agua_n"] == 1
+    assert state["seen"]["zap:aluguel:z2"]["agua"] == "" and state["seen"]["zap:aluguel:z1"]["agua"] == "ofurô"
+    data = json.loads((tmp_path / "dados.json").read_text())
+    water = {r["key"]: r["water"] for r in data["listings"]}
+    assert water["zap:aluguel:z1"] == "ofurô" and water["quintoandar:aluguel:q1"] == "piscina privativa" and water["zap:aluguel:z2"] is None
+    assert data["criteria"]["require_water"] is True and data["criteria"]["water_pending"] == 1
+
+    texts["z3"] = "Linda cobertura com piscina privativa"   # a leitura que faltava chega na coleta seguinte
+    sent.clear(); read.clear(); app.run()
+    assert "https://z/z3" in urls("🏠") and read == ["z3"]
+    sent.clear(); read.clear(); app.run()               # nada novo: não relê nem reavisa
+    assert not sent and not read
+
+
+def test_without_water_requirement_nothing_changes(tmp_path, monkeypatch):
+    cfg = Config(neighborhoods=["Itaim Bibi"], min_area=70, max_rent=20_000, immediate=("aluguel",))
+    sent, read = _water_cycle(tmp_path, monkeypatch, cfg, {})
+    Z = lambda i: Listing("zap", f"z{i}", f"https://z/z{i}", "aluguel", neighborhood="Itaim Bibi", address=f"Rua {i}",
+                          area=120 + i, price=10_000, total_monthly=12_000 + i, bedrooms=3)
+    batches = iter([{"zap": [Z(0)]}, {"zap": [Z(0), Z(1)]}])
+    monkeypatch.setattr(app, "collect", lambda c, s: (next(batches), {}))
+    app.run(); sent.clear(); app.run()
+    assert "https://z/z1" in sent[0][1][0][0] and not read and "💧" not in sent[0][1][0][0]
+    assert "agua_fila" not in json.loads((tmp_path / "state.json").read_text())
+
+
+def test_area_change_is_silent_initial_load(tmp_path, monkeypatch):
+    """Área redesenhada: o que passa a ser visto por causa disso entra calado (já estava no ar), sem virar "novo"."""
+    small = [[-23.58, -46.69], [-23.58, -46.67], [-23.60, -46.67], [-23.60, -46.69]]
+    big = [[-23.56, -46.69], [-23.56, -46.67], [-23.60, -46.67], [-23.60, -46.69]]
+    cfgs = {"v": Config(neighborhoods=["Itaim Bibi"], min_area=70, max_rent=20_000, immediate=("aluguel",), area_polygon=small)}
+    sent, _ = _water_cycle(tmp_path, monkeypatch, cfgs["v"], {})
+    monkeypatch.setattr(app.Config, "load", classmethod(lambda c: cfgs["v"]))
+    A = lambda i, lat: Listing("zap", f"a{i}", f"https://z/a{i}", "aluguel", neighborhood="Itaim Bibi", address=f"Rua {i}",
+                               area=120 + i, price=10_000, total_monthly=12_000 + i, bedrooms=3, lat=lat, lon=-46.68)
+    batches = iter([{"zap": [A(0, -23.59)]}, {"zap": [A(0, -23.59), A(1, -23.59)]},
+                    {"zap": [A(0, -23.59), A(1, -23.59), A(2, -23.57)]}, {"zap": [A(0, -23.59), A(1, -23.59), A(2, -23.57), A(3, -23.57)]}])
+    monkeypatch.setattr(app, "collect", lambda c, s: (next(batches), {}))
+    app.run(); sent.clear(); app.run()
+    assert "https://z/a1" in sent[0][1][0][0]            # mesma área: novo avisa
+    cfgs["v"] = Config(neighborhoods=["Itaim Bibi"], min_area=70, max_rent=20_000, immediate=("aluguel",), area_polygon=big)
+    sent.clear(); app.run()
+    assert not sent                                      # a2 só apareceu porque a área cresceu
+    assert json.loads((tmp_path / "state.json").read_text())["seen"]["zap:aluguel:a2"]["initial"] is True
+    sent.clear(); app.run()
+    assert "https://z/a3" in sent[0][1][0][0]            # na coleta seguinte, novo volta a avisar
+
+
+def test_description_reading_backs_off_when_api_rate_limits(tmp_path, monkeypatch):
+    """API de detalhe com 429: espera e segue; na 4ª vez para por esta coleta, sem gastar as tentativas do anúncio."""
+    from imoveis import details
+    cfg = Config(neighborhoods=["Itaim Bibi"], min_area=70, max_rent=20_000, immediate=("aluguel",), require_water=True, desc_budget=50)
+    sent, _ = _water_cycle(tmp_path, monkeypatch, cfg, {})
+    calls, naps = [], []
+
+    def fetch(http, l):
+        calls.append(l.id)
+        if len(calls) > 2:
+            raise grupozap.RateLimited("zap")
+        return "Terraço com ofurô"
+    monkeypatch.setattr(details, "fetch_description", fetch)
+    monkeypatch.setattr(app.time, "sleep", lambda s: naps.append(s))
+    Z = lambda i: Listing("zap", f"z{i}", f"https://z/z{i}", "aluguel", neighborhood="Itaim Bibi", address=f"Rua {i}",
+                          area=120 + i, price=10_000, total_monthly=12_000 + i, bedrooms=3)
+    monkeypatch.setattr(app, "collect", lambda c, s: ({"zap": [Z(i) for i in range(10)]}, {}))
+    app.run()
+    seen = json.loads((tmp_path / "state.json").read_text())["seen"]
+    assert len(calls) == 6 and naps == [app.WATER_PAUSE] * 3            # 2 lidas, 4 recusas, 3 esperas
+    assert sum("agua" in v for v in seen.values()) == 2 and not any("agua_n" in v for v in seen.values())

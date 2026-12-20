@@ -55,5 +55,11 @@ class Http:
     def get(self, url, **kw):
         return self.request("GET", url, **kw)
 
+    def get_once(self, url, **kw):
+        """GET sem novas tentativas nem espera em caso de 429: quem chama decide o que fazer com o status."""
+        kw.setdefault("timeout", 30)
+        self._wait()
+        return self.s.request("GET", url, **kw)
+
     def post(self, url, **kw):
         return self.request("POST", url, **kw)

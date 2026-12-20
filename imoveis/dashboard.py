@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 from statistics import median
 
 from .common import ROOT, Config, Listing, norm
-from . import dedupe
+from . import dedupe, details
 
 CATALOG = ROOT / "data" / "catalogo.json"     # último retrato conhecido de cada anúncio
 HISTORY = ROOT / "data" / "historico.json"    # um retrato agregado por dia
@@ -32,7 +32,9 @@ def _load(path, default):
 
 # Cobertura de cada fonte (o que o monitor efetivamente lê) — exibido na aba de metodologia.
 SOURCE_INFO = {
-    "zap": "API do portal; por bairro e negócio, os 1.200 anúncios mais recentes (≥ área mínima, apartamentos).",
+    "zap": "API do portal; por bairro e negócio, os 1.200 anúncios mais recentes (≥ área mínima, apartamentos). Com água "
+           "no apartamento exigida nos avisos: também todas as coberturas de cada bairro, e a descrição de cada anúncio "
+           "(API de detalhe), lida aos poucos.",
     "vivareal": "Mesma base do ZAP (Grupo OLX); lê os 240 mais recentes e descarta ids já vistos no ZAP.",
     "quintoandar": "API do portal; todos os resultados de cada bairro (≥ área mínima), mais recentes primeiro.",
     "zuk": "Leilões de apartamentos da capital (lista inteira pelo 'Carregar mais'); abre cada lote dos bairros para ler "
@@ -44,7 +46,10 @@ SOURCE_INFO = {
 # Mudanças de cobertura/metodologia que afetam séries e contagens (data ISO, texto).
 # Notas de mudança de cobertura/metodologia, exibidas no painel: [("AAAA-MM-DD", "texto"), ...].
 # Registre aqui mudanças que tornem dias diferentes não comparáveis (bairro incluído, fonte nova etc.).
-METHOD_NOTES: list[tuple[str, str]] = []
+METHOD_NOTES: list[tuple[str, str]] = [
+    ("2026-12-20", "Itaim Bibi e Vila Nova Conceição passaram a ser monitorados e a área de interesse foi ampliada; no ZAP, "
+                   "todas as coberturas de cada bairro passaram a ser lidas (antes, só os anúncios mais recentes)."),
+]
 
 
 def ppm2(d: dict) -> float | None:
@@ -125,7 +130,9 @@ def group(rows: list[dict]) -> tuple[list[dict], dict]:
         rep, rest = items[0], items[1:]
         if rest:
             first = min(items, key=lambda r: r["first_seen"])
+            # a água no apartamento vale para a unidade: basta uma das cópias informar (ex.: só o QuintoAndar marca a piscina)
             rep = {**rep, "first_seen": first["first_seen"], "initial": first["initial"], "active": any(r["active"] for r in items),
+                   "water": next((r["water"] for r in items if r.get("water")), None),
                    "also": [{"source": r["source"], "url": r["url"], "active": r["active"], "first_seen": r["first_seen"]} for r in rest]}
             if rep["active"]:
                 merged["grupos"] += 1
@@ -167,6 +174,10 @@ def build(cfg: Config, state: dict, results: dict[str, list[Listing]], errors: d
             "initial": bool(s.get("initial")),
             "hist": s.get("hist", []),
             "active": active,
+            # Piscina, ofurô ou jacuzzi no próprio apartamento: comodidade do portal + descrição lida (None = nada
+            # encontrado ou descrição ainda não lida; water_read diz qual dos dois).
+            "water": details.water_label(d.get("pool"), s.get("agua")),
+            "water_read": d["source"] not in ("zap", "vivareal") or "agua" in s or d.get("pool") == "apto",
             "in_budget": cfg.within_cap(
                 d["business"], (d.get("total_monthly") or d.get("price")) if d["business"] == "aluguel" else d.get("price")
             ),
@@ -209,6 +220,9 @@ def build(cfg: Config, state: dict, results: dict[str, list[Listing]], errors: d
             "max_sale": cfg.max_sale,
             "max_rent": cfg.max_rent,
             "area_polygon": cfg.area_polygon,
+            # Avisos só com água no apartamento: o painel e o mapa abrem com esse filtro ligado.
+            "require_water": cfg.require_water,
+            "water_pending": sum(1 for r in rows if r["active"] and r["business"] == "aluguel" and not r.get("water_read")),
         },
         "sources": sources,
         "dedupe": merged,

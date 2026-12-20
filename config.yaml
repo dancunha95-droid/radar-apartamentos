@@ -1,8 +1,10 @@
 # Critérios de busca — edite aqui e faça commit; a próxima coleta já usa os novos valores.
-# Configurado para aluguel no Jardim Paulista.
+# Configurado para aluguel nos Jardins, Itaim Bibi e Vila Nova Conceição, só com piscina, ofurô ou jacuzzi no apartamento.
 
 bairros:                   # nomes como aparecem nos portais (ZAP/Viva Real)
   - Jardim Paulista
+  - Itaim Bibi
+  - Vila Nova Conceição
 cidade: São Paulo
 estado: SP
 
@@ -30,9 +32,17 @@ fontes:
 
 # Avisos (WhatsApp via CallMeBot; também Telegram, ntfy ou e-mail — ver README).
 avisos:
-  area_minima_m2: 90           # só avisa imóveis com esta área ou mais
+  area_minima_m2: 80           # só avisa imóveis com esta área ou mais
   exigir_mobiliado: true       # só avisa anúncios marcados como mobiliados pelo portal
   exigir_ar_condicionado: true # só avisa anúncios com ar-condicionado informado pelo portal
+  # Só avisa (novo, queda de preço, abaixo da mediana) se o próprio apartamento tiver piscina privativa, ofurô,
+  # jacuzzi ou spa; banheira de hidromassagem no banheiro e lazer do prédio não contam. O painel e o mapa abrem com
+  # esse filtro ligado. QuintoAndar: comodidade "piscina privativa" (não informa ofurô/jacuzzi). ZAP/Viva Real:
+  # descrição do anunciante, lida aos poucos (descricoes_por_coleta por coleta; coberturas primeiro). Com isto
+  # ligado, o ZAP lê todas as coberturas de cada bairro, não só os anúncios mais recentes. Quem já estava no ar e
+  # só depois se descobre que tem água no apartamento ganha um aviso próprio ("💧 … já estavam no ar").
+  exigir_agua_no_apto: true
+  descricoes_por_coleta: 300
   quartos_minimos: 2           # e com pelo menos estes quartos (anúncio sem a informação é avisado)
   destacar_andar_alto_vista: false  # lê a descrição do anúncio (ZAP) para achar andar alto e vista livre
   perto_de_parque_m: 0         # destaque: até X m da borda de um parque de imoveis/parques.json (0 desliga)
@@ -87,6 +97,8 @@ transacoes:
   predio_novo_anos: 2            # ACC até N anos antes da transação = prédio novo (preço pode ser da planta)
 
 # Área de interesse (filtro geográfico): polígono [lat, lon] desenhado em docs/area.html ("Copiar coordenadas").
+# 20/12: aos Jardins (desenho de 22/11, mantido) somou-se o contorno do Itaim Bibi e da Vila Nova Conceição, tirado da
+# localização dos anúncios do ZAP de cada bairro; ajuste os pontos em docs/area.html se quiser.
 # Com ativo: true, os avisos só valem para anúncios dentro do polígono; o painel mostra tudo o que fica dentro
 # dele (rótulos de outros bairros entram no grupo "Outros na área") e ganha o filtro "Só na minha área".
 # O QuintoAndar busca por retângulo: com a área ativa, cobre o polígono inteiro; sem ela, só os bairros que têm
@@ -97,5 +109,9 @@ area_de_interesse:
   bairros_extras: [Cerqueira César, Jardim América, Jardim Europa, Jardim Paulistano, Pinheiros]   # valendo só o que cair na área
   poligono: [[-23.56343, -46.67589], [-23.55900, -46.66882], [-23.56148, -46.66625], [-23.56310, -46.66344],
              [-23.56687, -46.65915], [-23.57095, -46.66336], [-23.57665, -46.67108], [-23.58174, -46.67081],
-             [-23.58503, -46.68274], [-23.58064, -46.68436], [-23.57822, -46.68561], [-23.57110, -46.69018],
-             [-23.56638, -46.68104], [-23.56493, -46.67816]]
+             [-23.58189, -46.67135], [-23.58370, -46.67131], [-23.58744, -46.67199], [-23.58837, -46.66795],
+             [-23.59330, -46.66612], [-23.59686, -46.66576], [-23.59743, -46.66617], [-23.59871, -46.67167],
+             [-23.59826, -46.67394], [-23.59400, -46.68378], [-23.59120, -46.68449], [-23.58968, -46.68205],
+             [-23.58934, -46.68560], [-23.58587, -46.68730], [-23.58244, -46.68591], [-23.58169, -46.68397],
+             [-23.58064, -46.68436], [-23.57822, -46.68561], [-23.57110, -46.69018], [-23.56638, -46.68104],
+             [-23.56493, -46.67816]]

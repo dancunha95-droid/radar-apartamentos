@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Área de interesse — Radar de apartamentos</title>
+<title>Mapa — Radar de apartamentos</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 :root { --bg: #f6f7f9; --surface: #fff; --ink: #1b2430; --ink-2: #4a5566; --muted: #7a8494; --border: #dde1e7;
-  --accent: #2a6fdb; --in: #1f8a4c; --out: #b4bcc8; --poly: #2a6fdb; --r: 8px; color-scheme: light; }
+  --accent: #2a6fdb; --in: #1f8a4c; --out: #b4bcc8; --poly: #2a6fdb; --water: #d9480f; --r: 8px; color-scheme: light; }
 @media (prefers-color-scheme: dark) { :root { --bg: #11151b; --surface: #1a2029; --ink: #e8ecf1; --ink-2: #b5bfcc; --muted: #8893a3;
-  --border: #2c3542; --accent: #6ea2ff; --in: #4fc483; --out: #5b6676; --poly: #6ea2ff; color-scheme: dark; } }
+  --border: #2c3542; --accent: #6ea2ff; --in: #4fc483; --out: #5b6676; --poly: #6ea2ff; --water: #ff9a5c; color-scheme: dark; } }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
 body { background: var(--bg); color: var(--ink); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; display: flex; flex-direction: column; }
@@ -18,6 +18,9 @@ header h1 { font-size: 16px; margin: 0; }
 header .sub { color: var(--muted); font-size: 12.5px; }
 header a { color: var(--accent); font-size: 12.5px; }
 #map { flex: 1; min-height: 300px; }
+#editBox { display: grid; gap: 8px; }
+#editBox[hidden] { display: none; }
+button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
 .panel { background: var(--surface); border-top: 1px solid var(--border); padding: 10px max(16px, env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom)); display: grid; gap: 8px; }
 .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 button { height: 34px; padding: 0 12px; border: 1px solid var(--border); border-radius: var(--r); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
@@ -34,31 +37,49 @@ textarea { width: 100%; height: 70px; font: 11.5px/1.35 ui-monospace, Menlo, mon
 .leaflet-container { background: var(--bg); }
 .legend { display: inline-flex; gap: 10px; align-items: center; font-size: 12px; color: var(--ink-2); }
 .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: 0; }
+.dot.ring { background: var(--surface); border: 2px solid var(--water); }
+.check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; min-height: 34px; cursor: pointer; }
+.check input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+.pop { font: 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; min-width: 180px; }
+.pop b { display: block; margin-bottom: 2px; }
+.pop .tags { color: var(--water); font-weight: 600; }
+.pop .muted { color: #6b7483; }
+.pop a { display: inline-block; margin-top: 6px; font-weight: 600; }
 </style>
 </head>
 <body>
 <header>
-  <h1>Área de interesse</h1>
-  <span class="sub">Arraste os pontos azuis para ajustar. Toque no “+” entre dois pontos para criar outro; toque num ponto para removê-lo.</span>
+  <h1>Mapa</h1>
+  <span class="sub">Toque num pino laranja para ver o apartamento com piscina, ofurô ou jacuzzi no apê. O contorno azul é a área de interesse dos avisos.</span>
   <a href="index.html">← Voltar ao painel</a>
 </header>
 <div id="map" role="application" aria-label="Mapa com a área de interesse editável"></div>
 <div class="panel">
-  <div class="row">
-    <button class="primary" type="button" id="copy">Copiar coordenadas</button>
-    <button type="button" id="reset">Restaurar área salva</button>
-    <span class="legend"><span><span class="dot" style="background:var(--in)"></span>anúncio dentro</span><span><span class="dot" style="background:var(--out)"></span>fora</span></span>
-    <span class="stat" id="stat"></span>
+  <div class="row" id="opts">
+    <label class="check" title="Piscina privativa, ofurô, jacuzzi ou spa do próprio apartamento; banheira de hidromassagem no banheiro não conta"><input type="checkbox" id="onlyWater"> Só com piscina, ofurô ou jacuzzi no apê</label>
+    <label class="check"><input type="checkbox" id="onlyBudget"> Só no orçamento <span id="capTxt"></span></label>
   </div>
-  <textarea id="coords" readonly aria-label="Coordenadas do polígono"></textarea>
-  <div class="help">Cole as coordenadas em <code>area_de_interesse.poligono</code> no config.yaml (ou peça ao Claude) e ative a área. Com um ponto de referência definido em HOME (início do script desta página), os círculos mostram 10, 15 e 20 minutos a pé (≈ 0,8, 1,2 e 1,6 km em linha reta) até ele.</div>
+  <div class="row">
+    <button type="button" id="edit" aria-pressed="false" aria-controls="editBox">Ajustar área</button>
+    <span class="legend"><span><span class="dot" style="background:var(--water)"></span>água no apê, no orçamento</span><span><span class="dot ring"></span>acima do orçamento</span><span id="lgOther"><span class="dot" style="background:var(--in)"></span>outros, dentro</span><span id="lgOut"><span class="dot" style="background:var(--out)"></span>fora</span></span>
+  </div>
+  <div class="stat" id="stat"></div>
+  <div id="editBox" hidden>
+    <div class="help">Arraste os pontos azuis para ajustar. Toque no “+” entre dois pontos para criar outro; toque num ponto para removê-lo.</div>
+    <div class="row">
+      <button class="primary" type="button" id="copy">Copiar coordenadas</button>
+      <button type="button" id="reset">Restaurar área salva</button>
+    </div>
+    <textarea id="coords" readonly aria-label="Coordenadas do polígono"></textarea>
+    <div class="help">Cole as coordenadas em <code>area_de_interesse.poligono</code> no config.yaml (ou peça ao Claude) e ative a área. Com um ponto de referência definido em HOME (início do script desta página), os círculos mostram 10, 15 e 20 minutos a pé (≈ 0,8, 1,2 e 1,6 km em linha reta) até ele.</div>
+  </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 "use strict";
 // Ponto de referência opcional (trabalho, escola…): { pos: [lat, lon], nome: "Trabalho" }; null = sem círculos.
 const HOME = null;
-const KEY = "radar:area:v1";
+const KEY = "radar:area:v2";   // v2: área ampliada para Itaim e VNC em 20/12 (rascunhos antigos do navegador são descartados)
 // Rascunho inicial: a área do config.yaml (em dados.json) ou, sem ela, um retângulo em volta dos anúncios.
 let DRAFT = [[-23.556, -46.682], [-23.556, -46.648], [-23.586, -46.648], [-23.586, -46.682]];   // Jardim Paulista
 let pts;
@@ -83,7 +104,24 @@ if (HOME) {
 
 const poly = L.polygon(pts, { color: css("--poly"), weight: 2, fillOpacity: .12 }).addTo(map);
 const handles = L.layerGroup().addTo(map);
-let listings = [], dots = L.layerGroup().addTo(map);
+let listings = [], CRIT = {}, dots = L.layerGroup().addTo(map), pins = L.layerGroup().addTo(map);
+// Filtros do mapa (só neste navegador). Sem escolha salva, "só com água no apê" segue o critério dos avisos.
+const OPT_KEY = "radar:area:filtros:v1";
+let OPT; try { OPT = JSON.parse(localStorage.getItem(OPT_KEY) || "null") || {}; } catch { OPT = {}; }
+const $w = document.getElementById("onlyWater"), $b = document.getElementById("onlyBudget");
+const brl = v => "R$ " + Math.round(v).toLocaleString("pt-BR");
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+function popup(r) {   // montado com textContent: os textos vêm dos portais
+  const box = el("div", "pop"), total = r.total_monthly || r.price;
+  box.append(el("b", "", r.address || r.title || "Apartamento"));
+  box.append(el("div", "tags", r.water.charAt(0).toUpperCase() + r.water.slice(1)));
+  box.append(el("div", "", [r.neighborhood_label || r.neighborhood, r.area ? Math.round(r.area) + " m²" : "", r.bedrooms ? r.bedrooms + (r.bedrooms > 1 ? " quartos" : " quarto") : ""].filter(Boolean).join(" · ")));
+  if (total) box.append(el("div", "", brl(total) + "/mês" + (r.in_budget === false ? " · acima do orçamento" : "")));
+  const extra = [r.penthouse && "cobertura", r.furnished && "mobiliado", r.air_conditioning && "ar-condicionado"].filter(Boolean).join(" · ");
+  if (extra) box.append(el("div", "muted", extra));
+  if (/^https:\/\//.test(r.url || "")) { const a = el("a", "", "Abrir anúncio"); a.href = r.url; a.target = "_blank"; a.rel = "noopener"; box.append(a); }
+  return box;
+}
 
 function inside(lat, lon, P) {
   let ok = false;
@@ -98,16 +136,32 @@ function text() { return "[" + pts.map(p => `[${p[0].toFixed(5)}, ${p[1].toFixed
 function refresh() {
   poly.setLatLngs(pts);
   document.getElementById("coords").value = text();
-  dots.clearLayers();
-  let n = 0, inn = 0;
+  dots.clearLayers(); pins.clearLayers();
+  const onlyW = $w.checked, onlyB = $b.checked;
+  let n = 0, inn = 0, w = 0, wIn = 0;
   for (const r of listings) {
+    if (onlyB && r.in_budget === false) continue;
     const ok = inside(r.lat, r.lon, pts); n++; if (ok) inn++;
-    L.circleMarker([r.lat, r.lon], { radius: ok ? 4 : 3, weight: 0, fillOpacity: ok ? .85 : .5, fillColor: ok ? css("--in") : css("--out"), interactive: false }).addTo(dots);
+    if (r.water) {   // pino clicável: cheio = no orçamento, vazado = acima
+      w++; if (ok) wIn++;
+      const over = r.in_budget === false;
+      L.circleMarker([r.lat, r.lon], { radius: 8, weight: over ? 3 : 2, color: over ? css("--water") : "#fff", fillColor: over ? css("--surface") : css("--water"), fillOpacity: ok ? .95 : .6, opacity: ok ? 1 : .7 })
+        .bindPopup(() => popup(r), { maxWidth: 260 }).addTo(pins);
+    } else if (!onlyW) {
+      L.circleMarker([r.lat, r.lon], { radius: ok ? 4 : 3, weight: 0, fillOpacity: ok ? .85 : .5, fillColor: ok ? css("--in") : css("--out"), interactive: false }).addTo(dots);
+    }
   }
-  document.getElementById("stat").innerHTML = n ? `Aluguéis ativos no painel: <b>${inn}</b> dentro de ${n} com localização · ${pts.length} pontos` : `${pts.length} pontos`;
+  document.getElementById("lgOther").hidden = document.getElementById("lgOut").hidden = onlyW;
+  const pend = CRIT.water_pending ? ` · ${CRIT.water_pending} anúncio${CRIT.water_pending > 1 ? "s" : ""} do ZAP ainda sem a descrição lida` : "";
+  const budget = onlyB ? " no orçamento" : "";
+  document.getElementById("stat").innerHTML = !listings.length ? `${pts.length} pontos`
+    : onlyW ? `Com piscina, ofurô ou jacuzzi no apê${budget}: <b>${wIn}</b> dentro da área e ${w - wIn} fora${pend}`
+    : `Aluguéis ativos${budget}: <b>${inn}</b> dentro de ${n} com localização · ${w} com piscina, ofurô ou jacuzzi no apê · ${pts.length} pontos`;
 }
+let EDIT = false;   // os pontos de ajuste só aparecem em "Ajustar área", para não cobrir os pinos
 function drawHandles() {
   handles.clearLayers();
+  if (!EDIT) return;
   pts.forEach((p, i) => {
     const m = L.marker(p, { draggable: true, icon: L.divIcon({ className: "", html: '<div class="vx"></div>', iconSize: [22, 22], iconAnchor: [11, 11] }),
       keyboard: true, title: `Ponto ${i + 1}: arraste para mover, toque para remover` });
@@ -128,6 +182,12 @@ function drawHandles() {
     handles.addLayer(add);
   });
 }
+document.getElementById("edit").onclick = e => {
+  EDIT = !EDIT;
+  e.currentTarget.setAttribute("aria-pressed", String(EDIT)); e.currentTarget.textContent = EDIT ? "Concluir ajuste" : "Ajustar área";
+  document.getElementById("editBox").hidden = !EDIT;
+  drawHandles(); map.invalidateSize();
+};
 document.getElementById("reset").onclick = () => { pts = DRAFT.map(p => p.slice()); save(); refresh(); drawHandles(); };
 document.getElementById("copy").onclick = async e => {
   const t = text(), b = e.currentTarget;
@@ -135,9 +195,16 @@ document.getElementById("copy").onclick = async e => {
   catch { const ta = document.getElementById("coords"); ta.focus(); ta.select(); b.textContent = "Selecione e copie abaixo"; }
   setTimeout(() => b.textContent = "Copiar coordenadas", 2500);
 };
-fetch("dados.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.json()).then(d => {
+for (const [box, key] of [[$w, "water"], [$b, "budget"]])
+  box.onchange = () => { OPT[key] = box.checked; try { localStorage.setItem(OPT_KEY, JSON.stringify(OPT)); } catch {} map.closePopup(); refresh(); };
+const DADOS = (() => { const p = new URLSearchParams(location.search).get("dados"); return p && /^[\w.-]+\.json$/.test(p) ? p : "dados.json"; })();
+fetch(DADOS + "?t=" + Date.now(), { cache: "no-store" }).then(r => r.json()).then(d => {
   const all = (d.listings || []).filter(r => r.active && r.lat && r.lon);
   listings = all.filter(r => r.business === "aluguel");
+  CRIT = d.criteria || {};
+  $w.checked = "water" in OPT ? !!OPT.water : !!CRIT.require_water;
+  $b.checked = !!OPT.budget;
+  document.getElementById("capTxt").textContent = CRIT.max_rent ? `(até ${brl(CRIT.max_rent)}/mês)` : "";
   const cfgPoly = (d.criteria || {}).area_polygon || [];
   if (cfgPoly.length >= 3) DRAFT = cfgPoly.map(p => p.slice());
   else if (all.length) {   // retângulo com o miolo (P10–P90) dos anúncios

@@ -395,6 +395,7 @@ table.sens td.cell { text-align: right; min-width: 70px; }
         <button data-v="todos">Todos</button><button data-v="sim">Com ar</button><button data-v="nao">Sem ar / não informado</button>
       </div></div>
     <div class="fgroup"><label class="check"><input type="checkbox" id="fb"> <span>Só no orçamento</span> <span class="muted" id="fbCap"></span></label></div>
+    <div class="fgroup"><label class="check" title="Piscina privativa, ofurô, jacuzzi ou spa do próprio apartamento, pela comodidade do portal (QuintoAndar) ou pela descrição do anúncio (ZAP). Banheira de hidromassagem no banheiro não conta."><input type="checkbox" id="fw"> <span>Só com piscina, ofurô ou jacuzzi no apê</span></label> <span class="muted" id="fwNote" style="font-size:12px"></span></div>
     <div class="fgroup" id="faGroup" hidden><label class="check" title="Pelas coordenadas do anúncio, não pelo bairro que o site informa"><input type="checkbox" id="fa"> <span>Só na minha área</span></label> <a class="muted" href="area.html" style="font-size:12px">ver mapa</a> <span class="muted" id="faNote" style="font-size:12px"></span></div>
     <div class="fgroup"><span class="flabel" id="lb-period">Período</span>
       <div class="seg" data-f="period" role="group" aria-labelledby="lb-period">
@@ -744,6 +745,7 @@ table.sens td.cell { text-align: right; min-width: 70px; }
           <dt>Duplicados</dt><dd>Anúncios com mesmo negócio, bairro, rua (sem número), área (m² inteiros) e preço são tratados como o mesmo imóvel: contam uma vez, com o anúncio ativo visto primeiro como principal e os demais listados como “outros anúncios” (+N na coluna Fonte). Leilões e anúncios sem rua não são agrupados.</dd>
           <dt>Queda de preço</dt><dd>Redução do preço pedido entre duas coletas (no aluguel, do valor total).</dd>
           <dt>Saiu do ar</dt><dd>Anúncio ausente das coletas por 24 h (ZAP e Viva Real: 7 dias, porque só a janela mais recente é lida). Pode ser venda, locação, retirada ou saída da janela coletada — não é confirmação de negócio fechado.</dd>
+          <dt>Piscina, ofurô ou jacuzzi no apê</dt><dd>Piscina privativa, ofurô, jacuzzi ou spa do próprio apartamento (em geral, coberturas); banheira de hidromassagem no banheiro e lazer do prédio não contam. No QuintoAndar vem da comodidade “piscina privativa” (o portal não informa ofurô nem jacuzzi). No ZAP e no Viva Real vem da descrição do anunciante, lida aos poucos a cada coleta: coberturas primeiro (todas as do bairro, não só as mais recentes), depois o resto. É leitura automática de texto livre: confira nas fotos.</dd>
           <dt>No orçamento</dt><dd id="defBudget"></dd>
           <dt>Variação no período</dt><dd>Sempre retrato a retrato: o retrato diário mais recente contra o mais próximo do início do período (mesma regra de cálculo nas duas pontas). Indisponível quando o histórico não cobre o período ou com filtro de quartos (o histórico não guarda essa abertura). Com os dois bairros, a mediana combinada é a média das medianas ponderada pelo nº de anúncios — uma aproximação, por isso pode diferir levemente da mediana exibida no indicador.</dd>
         </dl>
@@ -850,9 +852,9 @@ const BUSINESS = { venda: "Comprar", aluguel: "Alugar", leilao: "Leilão" };
 const SHORT = { "Vila Nova Conceição": "V. N. Conceição" };
 /** Bairro para exibir: o rótulo do site quando o anúncio está no grupo "Outros na área". */
 /** Destaques informados pelo portal (comodidades da busca e andar). */
-const feats = r => [r.furnished && "mobiliado", r.air_conditioning && "ar-condicionado", r.free_view && "vista livre", r.pool && (r.pool === "apto" ? "piscina privativa" : "piscina no prédio"), r.bbq && (r.bbq === "apto" ? "churrasqueira na varanda" : "churrasqueira no prédio"), r.floor >= 10 && `${r.floor}º andar`].filter(Boolean);
+const feats = r => [r.furnished && "mobiliado", r.air_conditioning && "ar-condicionado", r.free_view && "vista livre", ...(r.water ? r.water.split(" · ") : []), r.pool && !(r.water || "").includes("piscina privativa") && (r.pool === "apto" ? "piscina privativa" : "piscina no prédio"), r.penthouse && "cobertura", r.bbq && (r.bbq === "apto" ? "churrasqueira na varanda" : "churrasqueira no prédio"), r.floor >= 10 && `${r.floor}º andar`].filter(Boolean);
 const nbName = r => r.neighborhood_label || SHORT[r.neighborhood] || r.neighborhood;
-const DEFAULT_F = { period: "30", business: "venda", bairro: "todos", quartos: 0, budget: true, area: false, mob: "todos", ar: "todos" };
+const DEFAULT_F = { period: "30", business: "venda", bairro: "todos", quartos: 0, budget: true, area: false, water: false, mob: "todos", ar: "todos" };
 let DATA = null, NBS = [], COLOR = {}, MED = {}, POLY = null;
 /** Ponto dentro do polígono [[lat, lon], ...] (mesmo algoritmo de imoveis/geo.py). */
 function insidePoly(lat, lon, P) {
@@ -864,6 +866,7 @@ function insidePoly(lat, lon, P) {
   return ok;
 }
 const F = Object.assign({}, DEFAULT_F, store.get("filters", {}));
+const HAD_WATER = "water" in store.get("filters", {});   // sem escolha salva, vale o critério dos avisos (criteria.require_water)
 delete F.precoMax;
 let SORT = store.get("sort", { col: "first_seen", dir: -1 });
 let PAGE = 0, PAGE_SIZE = store.get("pageSize", 50), FEED = "all", TREND_TABLE = false;
@@ -915,6 +918,7 @@ function baseFilter(r, { business = F.business, ignoreBairro = false, ignoreBudg
   if (F.quartos && (r.bedrooms || 0) < F.quartos) return false;
   if (F.budget && !ignoreBudget && r.in_budget === false) return false;
   if (F.area && POLY && !r._inArea) return false;
+  if (F.water && !r.water) return false;
   if (F.mob === "sim" && r.furnished !== true) return false;
   if (F.mob === "nao" && r.furnished === true) return false;
   if (F.ar === "sim" && r.air_conditioning !== true) return false;
@@ -1524,7 +1528,7 @@ function renderHeader() {
       fr.stale ? h("span", { class: "ico warn", "aria-hidden": "true" }, "!") : null, `Dados de ${FMT.dateTime(DATA.updated_at)} (${FMT.ago(DATA.updated_at)})`),
     h("button", { class: "pill" + (bad ? " crit" : ""), type: "button", style: "cursor:pointer", onclick: () => setTab("qualidade"), title: "Ver status e cobertura das fontes" },
       h("span", { class: "ico " + (bad ? "crit" : "ok"), "aria-hidden": "true" }, bad ? "!" : "✓"), `${srcs.length - bad}/${srcs.length} fontes ok`),
-    h("a", { class: "btn sm", href: "area.html", title: "Ver e ajustar no mapa a área de interesse dos avisos" }, "Área no mapa"),
+    h("a", { class: "btn sm", href: "area.html", title: "Ver no mapa os apartamentos com piscina, ofurô ou jacuzzi no apê e ajustar a área de interesse dos avisos" }, "Mapa"),
     h("button", { class: "btn sm", type: "button", "aria-label": "Alternar tema claro/escuro", onclick: toggleTheme }, "◐ Tema"));
   $("#defBudget").textContent = `Compra: preço pedido ≤ ${FMT.brlc(c.max_sale)}; aluguel: valor total ≤ ${FMT.brlc(c.max_rent)}/mês; leilão: lance ≤ teto de compra. Anúncio sem preço não é excluído. Definido em config.yaml.`;
   $("#footer").textContent = "Coleta própria em ZAP Imóveis, Viva Real, QuintoAndar e Portal Zuk, a cada 2 h (5h–21h). Preços pedidos, não fechados — confirme sempre no anúncio original.";
@@ -1546,6 +1550,7 @@ function activeFilterText() {
   const c = DATA.criteria, cap = F.business === "aluguel" ? c.max_rent : c.max_sale;
   return [BUSINESS[F.business], F.bairro === "todos" ? "todos os bairros" : F.bairro, F.quartos ? F.quartos + "+ quartos" : "qualquer nº de quartos",
     F.budget ? `só orçamento (≤ ${FMT.brlc(cap)}${F.business === "aluguel" ? "/mês" : ""})` : "sem filtro de orçamento", ...(F.area && POLY ? ["só na minha área"] : []),
+    ...(F.water ? ["piscina, ofurô ou jacuzzi no apê"] : []),
     ...(F.mob === "sim" ? ["mobiliado"] : F.mob === "nao" ? ["não mobiliado"] : []),
     ...(F.ar === "sim" ? ["com ar"] : F.ar === "nao" ? ["sem ar / não informado"] : []), periodLabel()].join(" · ");
 }
@@ -1562,6 +1567,9 @@ function renderFilters() {
   $("#fq").value = String(F.quartos);
   $("#fb").checked = !!F.budget;
   $("#fa").checked = !!F.area;
+  $("#fw").checked = !!F.water;
+  { const n = DATA.criteria.water_pending || 0;
+    $("#fwNote").textContent = F.water && n ? `(${FMT.int(n)} anúncio${n > 1 ? "s" : ""} do ZAP ainda sem a descrição lida)` : ""; }
   if (POLY) {
     const keep = F.area; F.area = false;   // conta os que o filtro de área tira só por falta de coordenadas
     const noGeo = DATA.listings.filter(r => r.active && !(r.lat && r.lon) && baseFilter(r)).length;
@@ -1574,7 +1582,7 @@ function renderFilters() {
   $("#activeFilters").replaceChildren(h("span", { class: "flabel" }, "Filtros ativos:"),
     ...activeFilterText().split(" · ").map(t => h("span", { class: "tag" }, t)),
     h("button", { class: "btn sm", type: "button", disabled: !changed || null, onclick: () => { Object.assign(F, DEFAULT_F); PAGE = 0; update(); } }, "Restaurar padrão"));
-  $("#fToggleSum").textContent = [BUSINESS[F.business], F.bairro === "todos" ? "todos os bairros" : SHORT[F.bairro] || F.bairro, F.quartos ? F.quartos + "+ qts" : "", F.budget ? "no orçamento" : "", F.area && POLY ? "minha área" : "", F.mob === "sim" ? "mobiliado" : F.mob === "nao" ? "não mobiliado" : "", F.ar === "sim" ? "com ar" : F.ar === "nao" ? "sem ar" : "", periodLabel()].filter(Boolean).join(" · ");
+  $("#fToggleSum").textContent = [BUSINESS[F.business], F.bairro === "todos" ? "todos os bairros" : SHORT[F.bairro] || F.bairro, F.quartos ? F.quartos + "+ qts" : "", F.budget ? "no orçamento" : "", F.area && POLY ? "minha área" : "", F.water ? "água no apê" : "", F.mob === "sim" ? "mobiliado" : F.mob === "nao" ? "não mobiliado" : "", F.ar === "sim" ? "com ar" : F.ar === "nao" ? "sem ar" : "", periodLabel()].filter(Boolean).join(" · ");
 }
 
 /* =====================================================================
@@ -2358,6 +2366,7 @@ $("#fq").onchange = e => { F.quartos = +e.target.value; PAGE = 0; update(); };
 $("#fToggle").onclick = () => { const f = $(".filters"), open = !f.classList.contains("open"); f.classList.toggle("open", open); $("#fToggle").setAttribute("aria-expanded", String(open)); };
 $("#fb").onchange = e => { F.budget = e.target.checked; PAGE = 0; update(); };
 $("#fa").onchange = e => { F.area = e.target.checked; PAGE = 0; update(); };
+$("#fw").onchange = e => { F.water = e.target.checked; PAGE = 0; update(); };
 $("#search").oninput = () => { PAGE = 0; renderTable(); };
 $("#showGone").onchange = () => { PAGE = 0; renderTable(); };
 $("#viewSel").onchange = () => { PAGE = 0; renderTable(); };
@@ -2423,6 +2432,8 @@ new ResizeObserver(() => { const w = $("#main").clientWidth; if (!DATA || w === 
   POLY = (DATA.criteria.area_polygon || []).length >= 3 ? DATA.criteria.area_polygon : null;
   for (const r of DATA.listings) { r.neighborhood = (r.neighborhood || "").trim(); r._inArea = !!(POLY && r.lat && r.lon && insidePoly(r.lat, r.lon, POLY)); }
   $("#faGroup").hidden = !POLY;
+  DEFAULT_F.water = !!DATA.criteria.require_water;
+  if (!HAD_WATER) F.water = DEFAULT_F.water;
   // Abre no negócio monitorado (quem só aluga não começa em "Comprar", vazio) e esconde os negócios sem dados.
   const bz = new Set((DATA.criteria.businesses || []).concat(DATA.listings.some(r => r.business === "leilao") ? ["leilao"] : []));
   if (bz.size) {
