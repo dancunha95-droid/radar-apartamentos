@@ -43,6 +43,12 @@ avisos:
   # só depois se descobre que tem água no apartamento ganha um aviso próprio ("💧 … já estavam no ar").
   exigir_agua_no_apto: true
   descricoes_por_coleta: 300
+  # Prédios acompanhados: qualquer anúncio novo (ou queda de preço de alerta_queda_preco_pct ou mais) neles gera um
+  # aviso próprio ("🏢"), sem passar pelos outros filtros dos avisos (orçamento, metragem, quartos, mobília, ar, água).
+  # Vale o endereço com número (ZAP/Viva Real) ou a localização exata do prédio, até raio_m (o QuintoAndar não
+  # informa o número). O anúncio precisa estar na coleta: bairro ou área de interesse e area_minima_m2 do topo.
+  predios_acompanhados:
+    - {nome: "Rua Urussuí 110 (Itaim)", endereco: "Rua Urussuí 110", lat: -23.58456, lon: -46.67695, raio_m: 35}
   quartos_minimos: 2           # e com pelo menos estes quartos (anúncio sem a informação é avisado)
   destacar_andar_alto_vista: false  # lê a descrição do anúncio (ZAP) para achar andar alto e vista livre
   perto_de_parque_m: 0         # destaque: até X m da borda de um parque de imoveis/parques.json (0 desliga)

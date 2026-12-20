@@ -1383,3 +1383,40 @@ def test_description_reading_backs_off_when_api_rate_limits(tmp_path, monkeypatc
     seen = json.loads((tmp_path / "state.json").read_text())["seen"]
     assert len(calls) == 6 and naps == [app.WATER_PAUSE] * 3            # 2 lidas, 4 recusas, 3 esperas
     assert sum("agua" in v for v in seen.values()) == 2 and not any("agua_n" in v for v in seen.values())
+
+
+def test_watched_building_alerts_regardless_of_filters(tmp_path, monkeypatch):
+    """20/12: prédio acompanhado avisa anúncio novo e queda de preço mesmo fora do orçamento e dos demais filtros."""
+    watched = [{"nome": "Rua Urussuí 110 (Itaim)", "endereco": "Rua Urussuí 110", "lat": -23.58456, "lon": -46.67695, "raio_m": 35}]
+    cfg = Config(neighborhoods=["Itaim Bibi"], min_area=70, max_rent=12_000, alert_min_area=80, alert_min_bedrooms=2,
+                 immediate=("aluguel",), require_furnished=True, require_water=True, price_drop_pct=5, watched=watched)
+    sent, read = _water_cycle(tmp_path, monkeypatch, cfg, {"w1": "Cobertura duplex com piscina privativa na varanda", "w2": "Duplex", "o1": ""})
+
+    def Z(i, addr, total, **k):
+        return Listing("zap", i, f"https://z/{i}", "aluguel", neighborhood="Itaim Bibi", address=addr, area=90, price=total - 2000,
+                       total_monthly=total, bedrooms=1, **k)
+    q = Listing("quintoandar", "q1", "https://q/q1", "aluguel", neighborhood="Itaim Bibi", address="Rua Urussuí", area=95,
+                price=9000, total_monthly=11_000, bedrooms=1, lat=-23.58470, lon=-46.67700)                    # ~16 m do prédio
+    far = Listing("quintoandar", "q2", "https://q/q2", "aluguel", neighborhood="Itaim Bibi", address="Rua Urussuí", area=95,
+                  price=9000, total_monthly=11_000, bedrooms=1, lat=-23.58650, lon=-46.67800)                  # ~240 m
+    assert cfg.watched_building(Z("x", "Rua Urussuí 110", 1)) and cfg.watched_building(Z("x", "R. Urussui, 110 - apto 12", 1)) is None
+    assert cfg.watched_building(Z("x", "Rua Urussuí 1100", 1)) is None and cfg.watched_building(Z("x", "Rua Urussuí 271", 1)) is None
+    assert cfg.watched_building(q) == "Rua Urussuí 110 (Itaim)" and cfg.watched_building(far) is None
+    assert cfg.watched_building(Z("x", "Rua Urussuí", 1, lat=-23.58456, lon=-46.67695, geo_approx=True)) is None   # localização aproximada não vale
+    base = [Z("b0", "Rua Tabapuã 500", 9000)]
+    qbase = Listing("quintoandar", "q0", "https://q/q0", "aluguel", neighborhood="Itaim Bibi", address="Rua Tabapuã", area=90,
+                    price=7000, total_monthly=9000, bedrooms=2)
+    batches = iter([{"zap": base, "quintoandar": [qbase]},
+                    {"zap": base + [Z("w1", "Rua Urussuí 110", 14_450), Z("w2", "Rua Urussuí 110", 7_450), Z("o1", "Rua Urussuí 271", 9_000)],
+                     "quintoandar": [qbase, q, far]},
+                    {"zap": base + [Z("w1", "Rua Urussuí 110", 13_000), Z("w2", "Rua Urussuí 110", 7_400), Z("o1", "Rua Urussuí 271", 8_000)],
+                     "quintoandar": [qbase, q, far]}])
+    monkeypatch.setattr(app, "collect", lambda c, s: (next(batches), {}))
+    app.run(); sent.clear(); app.run()
+    assert [s for s, _ in sent] == ["🏢 3 novidades em prédio que você acompanha"]
+    text = "\n".join(t for _, items in sent for t, _ in items)
+    assert all(u in text for u in ("https://z/w1", "https://z/w2", "https://q/q1")) and "https://z/o1" not in text and "https://q/q2" not in text
+    assert "Novo em Rua Urussuí 110 (Itaim) · 💧 Piscina privativa" in text
+    sent.clear(); app.run()                                # w1 caiu 10%: avisa; w2 caiu 0,7% e o1 não é do prédio: não
+    assert [s for s, _ in sent] == ["🏢 1 novidade em prédio que você acompanha"]
+    assert "baixou de R$ 14.450 para R$ 13.000 (−10%)" in sent[0][1][0][0] and "https://z/w1" in sent[0][1][0][0]
