@@ -32,7 +32,7 @@ fontes:
 
 # Avisos (WhatsApp via CallMeBot; também Telegram, ntfy ou e-mail — ver README).
 avisos:
-  area_minima_m2: 90           # só avisa imóveis com esta área ou mais
+  area_minima_m2: 80           # só avisa imóveis com esta área ou mais
   exigir_mobiliado: true       # só avisa anúncios marcados como mobiliados pelo portal
   exigir_ar_condicionado: true # só avisa anúncios com ar-condicionado informado pelo portal
   # Só avisa (novo, queda de preço, abaixo da mediana) se o próprio apartamento tiver piscina privativa, ofurô,
