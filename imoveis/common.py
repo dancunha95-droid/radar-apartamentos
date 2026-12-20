@@ -11,7 +11,7 @@ from pathlib import Path
 
 import yaml
 
-from .geo import inside
+from .geo import inside, meters
 
 ROOT = Path(__file__).resolve().parent.parent
 DEBUG_DIR = ROOT / "debug"
@@ -152,6 +152,11 @@ class Config:
     # ou da descrição do anúncio (ZAP/Viva Real), lida aos poucos: desc_budget descrições por coleta.
     require_water: bool = False
     desc_budget: int = 150
+    # Prédios acompanhados (avisos.predios_acompanhados): anúncio novo ou queda de preço neles avisa sempre, sem
+    # passar pelos outros filtros dos avisos (orçamento, metragem, quartos, mobília, ar, água no apartamento).
+    # Cada um: {nome, endereco: "Rua X 110", lat, lon, raio_m}. Vale o endereço com número (ZAP/Viva Real) ou a
+    # localização exata do prédio (QuintoAndar não informa o número).
+    watched: list = field(default_factory=list)
 
     @property
     def neighborhoods_norm(self) -> set[str]:
@@ -172,6 +177,20 @@ class Config:
 
     def in_area(self, l) -> bool:
         return self.in_area_point(l.lat, l.lon)
+
+    def watched_building(self, l) -> str | None:
+        """Nome do prédio acompanhado em que o anúncio fica, ou None."""
+        clean = lambda t: re.sub(r"\s+", " ", re.sub(r"[^a-z0-9 ]", " ", norm(t))).strip()
+        addr = clean(l.address)
+        for b in self.watched:
+            name = str(b.get("nome") or b.get("endereco") or "prédio acompanhado")
+            e = clean(b.get("endereco"))
+            if e and re.match(re.escape(e) + r"(\D|$)", addr):
+                return name
+            if (b.get("lat") and b.get("lon") and l.lat and l.lon and not l.geo_approx
+                    and meters(l.lat, l.lon, float(b["lat"]), float(b["lon"])) <= float(b.get("raio_m") or 35)):
+                return name
+        return None
 
     def in_area_point(self, lat, lon) -> bool:
         return bool(self.area_polygon and lat and lon and inside(lat, lon, self.area_polygon))
@@ -211,6 +230,7 @@ class Config:
             require_ac=bool((raw.get("avisos") or {}).get("exigir_ar_condicionado", False)),
             require_water=bool((raw.get("avisos") or {}).get("exigir_agua_no_apto", False)),
             desc_budget=int((raw.get("avisos") or {}).get("descricoes_por_coleta", 150)),
+            watched=list((raw.get("avisos") or {}).get("predios_acompanhados") or []),
             area_polygon=(((raw.get("area_de_interesse") or {}).get("poligono") or [])
                           if (raw.get("area_de_interesse") or {}).get("ativo") else []),
             area_keep_unknown=bool((raw.get("area_de_interesse") or {}).get("avisar_sem_coordenadas", True)),

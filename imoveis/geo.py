@@ -37,6 +37,11 @@ def distance_m(lat: float, lon: float, poly: list) -> float:
     return best
 
 
+def meters(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    """Distância em metros entre dois pontos próximos (projeção local)."""
+    return math.hypot((lat1 - lat2) * 110540, (lon1 - lon2) * 111320 * math.cos(math.radians(lat1)))
+
+
 _PARKS = None
 
 

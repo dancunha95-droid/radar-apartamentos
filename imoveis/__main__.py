@@ -312,6 +312,7 @@ def run(dry_run: bool = False) -> int:
     known_units = {dedupe.key(d) for k, d in catalog.items() if k in state["seen"]} - {None}
     dup_skipped = 0
     new_outside, price_cuts = [], []
+    watched_new = []   # novos em prédio acompanhado (avisos.predios_acompanhados): avisam sem passar pelos outros filtros
     for source, listings in results.items():
         src_new = source not in state["initialized"]
         nbs_done = set(state["initialized_nbs"].get(source, []))
@@ -328,6 +329,8 @@ def run(dry_run: bool = False) -> int:
                 elif unit and unit in known_units:
                     if cfg.in_budget(l):
                         dup_skipped += 1
+                elif l.business in cfg.immediate and cfg.watched_building(l):
+                    watched_new.append(l)
                 elif cfg.in_budget(l):
                     new_items.append(l)
                 elif cfg.bargain_pct and not cfg.bargain_budget_only:
@@ -431,7 +434,8 @@ def run(dry_run: bool = False) -> int:
     discovered: list[Listing] = []   # já conhecidos em que a leitura da descrição achou água no apartamento
     http_d = None
     if cfg.highlight or cfg.park_max_m or cfg.require_water:
-        cand = {l.key: l for l in [l for l in new_items if alertable0(l)] + waiting + [x[0] for x in drops + bargains if alertable0(x[0])]}
+        cand = {l.key: l for l in [l for l in new_items if alertable0(l)] + waiting + watched_new
+                + [x[0] for x in drops + bargains if alertable0(x[0])]}
         http_d = Http(1.0, 2.0)
         for i, l in enumerate(cand.values()):
             need_water = cfg.require_water and water_unknown(l, seen.get(l.key))
@@ -549,7 +553,22 @@ def run(dry_run: bool = False) -> int:
     state["last_run"] = ts
     state["last_errors"] = errors
 
+    # Prédios acompanhados: novos (acima) e quedas de preço a partir do limite configurado, um aviso próprio.
+    watched_drops = [(l, old) for l, old in price_cuts if l.business in cfg.immediate and cfg.watched_building(l)
+                     and cfg.price_drop_pct and l.ref_price <= old * (1 - cfg.price_drop_pct / 100)]
+    wkeys = {l.key for l in watched_new} | {l.key for l, _ in watched_drops}
+    new_items = [l for l in new_items if l.key not in wkeys]
+    drops = [x for x in drops if x[0].key not in wkeys]
+    bargains = [x for x in bargains if x[0].key not in wkeys]
+    existing = [l for l in existing if l.key not in wkeys]
+    watched_items = ([describe(l, " · ".join(x for x in ("Novo em " + cfg.watched_building(l), star_note(l)) if x)) for l in watched_new]
+                     + [describe(l, " · ".join(x for x in (f"{cfg.watched_building(l)}: baixou de {brl(old)} para {brl(l.ref_price)} "
+                                                              f"(−{(1 - l.ref_price / old) * 100:.0f}%)", star_note(l)) if x))
+                        for l, old in watched_drops])
+
     if dry_run:
+        for t, _ in watched_items:
+            print("PRÉDIO ACOMPANHADO:", t)
         for l in existing:
             print("JÁ NO AR, COM ÁGUA NO APTO:", describe(l, star_note(l))[0])
         for l in new_items:
@@ -577,6 +596,9 @@ def run(dry_run: bool = False) -> int:
         if stars:
             subject += f" · ⭐ {sum(1 for l in new_items if l.key in stars)} com destaque"
         notifier.send(subject, [describe(l, star_note(l)) for l in new_items])
+    if watched_items:
+        n = len(watched_items)
+        notifier.send(f"🏢 {n} novidade{'s' if n > 1 else ''} em prédio que você acompanha", watched_items)
     if existing:
         n = len(existing)
         notifier.send(f"💧 {n} apartamento{'s' if n > 1 else ''} que já estava{'m' if n > 1 else ''} no ar e te{'m' if n == 1 else 'êm'} piscina, ofurô ou jacuzzi no apê",
