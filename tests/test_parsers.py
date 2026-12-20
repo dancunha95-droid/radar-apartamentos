@@ -1229,8 +1229,13 @@ def test_zap_detail_description_and_penthouse(tmp_path):
     calls = []
 
     class FakeHttp:
+        def get_once(self, url, **kw):
+            return self.get(url, **kw)
+
         def get(self, url, params=None, headers=None, **kw):
             calls.append((url, dict(params or {})))
+            if url.endswith("/v2/listing/429"):
+                return R(429, {})
             if url.endswith("/v2/listing/77"):
                 return R(200, {"listing": {"id": "77", "description": "Cobertura com terraço e ofurô"}})
             if "/v2/listing/" in url:
@@ -1246,6 +1251,8 @@ def test_zap_detail_description_and_penthouse(tmp_path):
     assert grupozap.fetch_description(FakeHttp(), "zap", "77") == "Cobertura com terraço e ofurô"
     assert calls[-1][0] == "https://glue-api.zapimoveis.com.br/v2/listing/77"
     assert grupozap.fetch_description(FakeHttp(), "vivareal", "1") is None
+    with pytest.raises(grupozap.RateLimited):
+        grupozap.fetch_description(FakeHttp(), "zap", "429")
     L = Listing("zap", "77", "https://z/77", "aluguel", penthouse=True)
     assert details.water(details.fetch_description(FakeHttp(), L), True) == ["ofurô"]
     assert details.fetch_description(FakeHttp(), Listing("quintoandar", "1", "https://q/1", "aluguel")) is None
@@ -1353,3 +1360,26 @@ def test_area_change_is_silent_initial_load(tmp_path, monkeypatch):
     assert json.loads((tmp_path / "state.json").read_text())["seen"]["zap:aluguel:a2"]["initial"] is True
     sent.clear(); app.run()
     assert "https://z/a3" in sent[0][1][0][0]            # na coleta seguinte, novo volta a avisar
+
+
+def test_description_reading_backs_off_when_api_rate_limits(tmp_path, monkeypatch):
+    """API de detalhe com 429: espera e segue; na 4ª vez para por esta coleta, sem gastar as tentativas do anúncio."""
+    from imoveis import details
+    cfg = Config(neighborhoods=["Itaim Bibi"], min_area=70, max_rent=20_000, immediate=("aluguel",), require_water=True, desc_budget=50)
+    sent, _ = _water_cycle(tmp_path, monkeypatch, cfg, {})
+    calls, naps = [], []
+
+    def fetch(http, l):
+        calls.append(l.id)
+        if len(calls) > 2:
+            raise grupozap.RateLimited("zap")
+        return "Terraço com ofurô"
+    monkeypatch.setattr(details, "fetch_description", fetch)
+    monkeypatch.setattr(app.time, "sleep", lambda s: naps.append(s))
+    Z = lambda i: Listing("zap", f"z{i}", f"https://z/z{i}", "aluguel", neighborhood="Itaim Bibi", address=f"Rua {i}",
+                          area=120 + i, price=10_000, total_monthly=12_000 + i, bedrooms=3)
+    monkeypatch.setattr(app, "collect", lambda c, s: ({"zap": [Z(i) for i in range(10)]}, {}))
+    app.run()
+    seen = json.loads((tmp_path / "state.json").read_text())["seen"]
+    assert len(calls) == 6 and naps == [app.WATER_PAUSE] * 3            # 2 lidas, 4 recusas, 3 esperas
+    assert sum("agua" in v for v in seen.values()) == 2 and not any("agua_n" in v for v in seen.values())

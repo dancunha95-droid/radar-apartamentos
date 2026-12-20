@@ -273,16 +273,23 @@ def fetch(http: Http, cfg: Config, source: str) -> list[Listing]:
     return list(out.values())
 
 
+class RateLimited(Exception):
+    """A API de detalhe pediu para ir mais devagar (HTTP 429)."""
+
+
 def fetch_description(http: Http, source: str, listing_id: str) -> str | None:
     """Descrição do anunciante pela API de detalhe (sondagem de 20/12: /v2/listing/{id} responde em JSON; a página
-    do anúncio dá 403 em metade das vezes). None = sem resposta (tente de novo depois); "" = anúncio sem descrição."""
+    do anúncio dá 403 em metade das vezes). None = sem resposta (tente de novo depois); "" = anúncio sem descrição.
+    A API aguenta umas 50 leituras em sequência rápida e depois responde 429 (ensaio de 20/12): RateLimited."""
     site = SITES[source]
     url = site["api"].rsplit("/listings", 1)[0] + f"/listing/{listing_id}"
     headers = {"x-domain": site["domain"], "Origin": site["site"], "Referer": site["site"] + "/", "Accept": "application/json"}
     try:
-        r = http.get(url, params={"includeFields": "listing(id,description)"}, headers=headers, retries=1, timeout=20)
+        r = http.get_once(url, params={"includeFields": "listing(id,description)"}, headers=headers, timeout=20)
     except Exception:
         return None
+    if r.status_code == 429:
+        raise RateLimited(source)
     if r.status_code != 200:
         return None
     try:

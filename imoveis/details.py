@@ -77,12 +77,18 @@ def descriptions(html: str) -> list[str]:
 
 def fetch_description(http: Http, l: Listing) -> str | None:
     """Descrição do anunciante. ZAP e Viva Real: API de detalhe; se ela não responder, a página do anúncio (só ZAP).
-    None = não foi possível ler agora; "" = lido, sem descrição."""
+    None = não foi possível ler agora; "" = lido, sem descrição. Se a API pedir para ir mais devagar, levanta
+    grupozap.RateLimited (quem chama decide: esperar, ou tentar a página com fetch_page)."""
     if l.source not in ("zap", "vivareal"):
         return None
     text = grupozap.fetch_description(http, l.source, l.id)
-    if text is not None or l.source != "zap":
-        return text
+    return text if text is not None else fetch_page(http, l)
+
+
+def fetch_page(http: Http, l: Listing) -> str | None:
+    """Descrição lida da página do anúncio (só ZAP; o Viva Real bloqueia). Dá 403 em cerca de metade das vezes."""
+    if l.source != "zap":
+        return None
     try:
         r = http.get(l.url, retries=1, timeout=20)
     except Exception:
