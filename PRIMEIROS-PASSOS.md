@@ -97,7 +97,7 @@ cron-job.org).
    Abra no computador e no celular (vale salvar na tela inicial do celular).
 
 ## 8. (Opcional) Desenhe a sua área no mapa (5 min)
-No painel, abra o link **Área no mapa** (ou `.../area.html`). Arraste os pontos azuis para contornar a região que
+No painel, abra o link **Mapa** (ou `.../area.html`) e toque em **Ajustar área**. Arraste os pontos azuis para contornar a região que
 te interessa, clique em **Copiar coordenadas** e cole na conversa com o Claude pedindo para ativar a área. Com a
 área ativa, os avisos só valem para imóveis dentro dela, e o QuintoAndar passa a cobrir a região inteira.
 

@@ -2,6 +2,7 @@
 com a descrição lida pela API de detalhe, para ver quem tem piscina, ofurô ou jacuzzi no próprio apartamento."""
 import collections
 import json
+import sys
 import time
 
 from imoveis import details, geo
@@ -9,6 +10,7 @@ from imoveis.common import Config
 from imoveis.http import Http
 from imoveis.sources import grupozap as gz, quintoandar as qa
 
+sys.stdout.reconfigure(line_buffering=True)   # no Actions a saída só aparecia no fim (e some se o tempo estourar)
 cfg = Config.load()
 http = Http(0.6, 1.2)
 t0 = time.time()
@@ -25,20 +27,11 @@ for nb in cfg.query_neighborhoods:
     print(f"[zap coberturas {nb}] {len(items)} lidas, {len(ls)} nos critérios de bairro/área/metragem")
 print(f"ZAP: {len(zap)} coberturas únicas ({time.time() - t0:.0f} s)")
 
-t1 = time.time()
-try:
-    quinto = [l for l in qa.fetch(http, cfg) if cfg.matches(l)]
-except Exception as e:
-    quinto = []
-    print("[quintoandar] ERRO", str(e)[:300])
-print(f"QuintoAndar: {len(quinto)} nos critérios, {sum(l.pool == 'apto' for l in quinto)} com piscina privativa, "
-      f"{sum(bool(l.penthouse) for l in quinto)} coberturas ({time.time() - t1:.0f} s)")
-print("QuintoAndar por bairro:", collections.Counter(l.neighborhood for l in quinto).most_common(12))
-
+quinto = []   # o QuintoAndar já é conferido pelo ensaio completo (python -m imoveis --dry-run)
 poly = cfg.area_polygon
 inside = lambda l: bool(l.lat and l.lon and geo.inside(l.lat, l.lon, poly))
-todo = sorted(zap.values(), key=lambda l: (not inside(l), l.ref_price or 0))[:400]
-hd = Http(0.5, 1.0)
+todo = sorted(zap.values(), key=lambda l: (not inside(l), l.ref_price or 0))[:220]
+hd = Http(0.3, 0.6)
 t2 = time.time()
 status = collections.Counter()
 found = []
@@ -48,6 +41,8 @@ for l in todo:
     w = details.water(text, True) if text else []
     if w:
         found.append((l, " · ".join(w), text))
+    if sum(status.values()) % 50 == 0:
+        print(f"  … {sum(status.values())} descrições em {time.time() - t2:.0f} s: {dict(status)}")
 print(f"Descrições: {dict(status)} em {time.time() - t2:.0f} s ({len(todo)} coberturas)")
 found += [(l, "piscina privativa", "") for l in quinto if l.pool == "apto"]
 

@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time
 import traceback
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
@@ -29,6 +30,7 @@ FAIL_ALERT_AFTER = 3   # ciclos seguidos com erro antes de avisar
 REMOVE_AFTER_DAYS = 30
 WATER_TRIES = 4        # coletas tentando ler a descrição de um anúncio antes de desistir dele
 WATER_FAILS_STOP = 15  # leituras seguidas sem resposta: a API de detalhe está fora do ar ou bloqueou; para por esta coleta
+WATER_SECONDS = 360    # teto de tempo da leitura de descrições por coleta (a coleta inteira tem 30 min no GitHub Actions)
 
 
 def now() -> str:
@@ -428,7 +430,7 @@ def run(dry_run: bool = False) -> int:
     http_d = None
     if cfg.highlight or cfg.park_max_m or cfg.require_water:
         cand = {l.key: l for l in [l for l in new_items if alertable0(l)] + waiting + [x[0] for x in drops + bargains if alertable0(x[0])]}
-        http_d = Http(0.5, 1.0)
+        http_d = Http(0.3, 0.6)
         for i, l in enumerate(cand.values()):
             need_water = cfg.require_water and water_unknown(l, seen.get(l.key))
             text = details.fetch_description(http_d, l) if ((cfg.highlight and i < 20) or need_water) and not dry_run else None
@@ -443,8 +445,10 @@ def run(dry_run: bool = False) -> int:
     if cfg.require_water and not dry_run:
         todo = [l for l in by_key.values() if l.key not in tried and water_unknown(l, seen.get(l.key))]
         todo.sort(key=lambda l: (not l.penthouse, not (big0(l) and cfg.in_budget(l)), not in_area(l), seen[l.key].get("agua_n", 0)))
-        fails = 0
+        fails, started = 0, time.monotonic()
         for l in todo[:max(0, cfg.desc_budget - len(tried))]:
+            if time.monotonic() - started > WATER_SECONDS:
+                break
             text = details.fetch_description(http_d, l)
             note_water(seen[l.key], l, text)
             if seen[l.key].get("agua"):

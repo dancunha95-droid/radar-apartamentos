@@ -9,7 +9,9 @@ um painel publicado pelo GitHub Pages. Roda de graça no GitHub Actions; não pr
   aviso de ocupado/desocupado — critérios próprios na seção `leiloes` do `config.yaml`.
 - **Avisos:** anúncio novo dentro dos seus critérios, queda de preço, imóvel bem abaixo da mediana do bairro e
   fonte com erro. Aluguel pode avisar a cada coleta; compra num resumo diário. Destaques ⭐: andar alto, vista
-  livre, perto de parque, piscina privativa e churrasqueira do apartamento.
+  livre, perto de parque, piscina privativa e churrasqueira do apartamento. Com `avisos.exigir_agua_no_apto`, só
+  avisa apartamento com piscina privativa, ofurô ou jacuzzi na própria unidade (lido da descrição do anúncio no
+  ZAP e da comodidade no QuintoAndar); o painel e o mapa abrem com esse filtro.
 - **Painel:** resumo do mercado, gráfico preço × área, comparação entre bairros, tabela de anúncios com
   duplicados agrupados, transações reais registradas no ITBI da Prefeitura e um simulador comprar × alugar com
   financiamento, FGTS e projeções do Boletim Focus.
@@ -67,7 +69,7 @@ Alternativas (podem ser usadas juntas): **ntfy** (secret `NTFY_TOPIC`), **Telegr
 4. Ligue o painel: *Settings → Pages → Source:* **Deploy from a branch**, branch principal, pasta **/docs**.
 
 ### 6. (Opcional) Desenhe a sua área de interesse
-Abra `https://SEU-USUARIO.github.io/SEU-REPOSITORIO/area.html`, arraste os pontos, clique em **Copiar
+Abra `https://SEU-USUARIO.github.io/SEU-REPOSITORIO/area.html`, toque em **Ajustar área**, arraste os pontos, clique em **Copiar
 coordenadas** e cole em `area_de_interesse.poligono` no `config.yaml`, com `ativo: true`. A área vira filtro dos
 avisos, aparece no painel ("Só na minha área") e amplia a busca do QuintoAndar. Para marcar um ponto de
 referência (trabalho, escola) com círculos de 10/15/20 minutos a pé, preencha `HOME` no início do script de
