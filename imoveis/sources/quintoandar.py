@@ -84,6 +84,7 @@ def parse_house(h: dict, business: str) -> Listing | None:
         air_conditioning=True if "AR_CONDICIONADO" in (h.get("amenities") or []) else None,
         free_view=True if "VISTA_LIVRE" in (h.get("amenities") or []) else None,
         furnished=h.get("isFurnished") if isinstance(h.get("isFurnished"), bool) else None,   # ~45% True (16/11)
+        penthouse=True if htype == "cobertura" else None,
         **_leisure(set(h.get("amenities") or []), set(h.get("installations") or [])),
     )
 
@@ -145,7 +146,7 @@ def _fetch_api(http: Http, cfg: Config, business: str) -> list[dict]:
     searches = [(nb, vp, 1500) for nb in cfg.neighborhoods if norm(nb) in VIEWPORTS for vp in viewports(nb)]
     # Área de interesse: cobre o polígono inteiro (o rótulo de bairro não importa, vale a localização). As faixas do
     # Itaim e da VNC já cobrem quase tudo; aqui bastam os mais recentes de cada faixa para pegar as novidades.
-    searches += [(cfg.neighborhoods[0], vp, 300) for vp in area_tiles(cfg.area_polygon)]
+    searches += [(cfg.neighborhoods[0], vp, 300) for vp in area_tiles(cfg.area_polygon, 3)]   # 3×3: a área cresceu (Itaim e VNC)
     for vi, (nb, vp, max_offset) in enumerate(searches):
       if True:   # uma busca por faixa; duplicatas somem em fetch()
         offset = 0

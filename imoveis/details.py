@@ -14,6 +14,7 @@ import re
 from . import geo
 from .common import Listing
 from .http import Http
+from .sources import grupozap
 
 PATTERNS = {
     "andar alto": re.compile(r"andar(es)?\s+alt[oa]s?|alt[oí]ssim[oa]\s+andar|últimos?\s+andar|andar\s+elevado|cobertura", re.I),
@@ -75,8 +76,13 @@ def descriptions(html: str) -> list[str]:
 
 
 def fetch_description(http: Http, l: Listing) -> str | None:
-    if l.source != "zap":
+    """Descrição do anunciante. ZAP e Viva Real: API de detalhe; se ela não responder, a página do anúncio (só ZAP).
+    None = não foi possível ler agora; "" = lido, sem descrição."""
+    if l.source not in ("zap", "vivareal"):
         return None
+    text = grupozap.fetch_description(http, l.source, l.id)
+    if text is not None or l.source != "zap":
+        return text
     try:
         r = http.get(l.url, retries=1, timeout=20)
     except Exception:
@@ -85,6 +91,83 @@ def fetch_description(http: Http, l: Listing) -> str | None:
         return None
     ds = descriptions(r.text)
     return "\n".join(ds[:3]) if ds else None   # a maior costuma ser a do anunciante; as outras são resumos do portal
+
+
+# --- Água no próprio apartamento: piscina, ofurô, jacuzzi ou spa privativos ------------------------------------
+# Lido da descrição do anunciante, frase a frase (sondagem de 20/12 com 37 descrições do ZAP). O contexto mais
+# próximo decide: "terraço com piscina" é do apartamento; "condomínio com piscina", do prédio; "suíte com
+# hidromassagem" é banheira e não conta. O resumo automático do portal ("Coberturas para alugar com 3 quartos e
+# Piscina, 241 m² por R$ …") repete a comodidade do prédio e é ignorado.
+WATER = re.compile(r"(?P<piscina>\bpiscinas?\b)|(?P<ofuro>\bofur[ôo]s?\b)|(?P<jacuzzi>\bjacuzz?is?\b)|(?P<spa>\bspas?\b)|"
+                   r"(?P<hidro>\bhidro(massage(m|ns))?\b|\bwhirlpool\b)", re.I)
+WATER_TAG = {"piscina": "piscina privativa", "ofuro": "ofurô", "jacuzzi": "jacuzzi", "spa": "spa privativo",
+             "hidro": "hidromassagem na área externa"}
+W_PRIVATE = r"privativ[oa]s?|exclusiv[oa]s?|pr[óo]pri[oa]s?|particular(es)?|individua(l|is)"
+W_BUILDING = (r"condom[íi]nios?|pr[ée]dios?|edif[íi]cios?|empreendimentos?|lazer|[áa]reas?\s+comu(m|ns)|(infra[\s-]*)?estrutura|"
+              r"clube|torres?|moradores|residencial")
+W_OUTDOOR = (r"terra[çc]os?|coberturas?|varand\w+|sacad\w+|rooftop|[áa]rea\s+externa|quintal|garden|"
+             r"(piso|pavimento|andar)\s+superior")
+W_OUTDOOR_WEAK = r"deck|sol[áa]rium|jardim"     # também são itens de lazer do prédio: só valem sem contexto de prédio
+W_BATH = r"su[íi]tes?|banheiros?|banho|lavabo|closet|dormit[óo]rios?|quartos?"
+W_UNIT = re.compile(r"\b(im[óo]vel|apartamento|apto|unidade|cobertura|duplex|triplex|penthouse)\b", re.I)
+W_CTX = re.compile(rf"(?P<priv>{W_PRIVATE})|(?P<build>{W_BUILDING})|(?P<out>{W_OUTDOOR})|(?P<weak>{W_OUTDOOR_WEAK})|(?P<bath>{W_BATH})", re.I)
+# Não instalado ou negado: "sem piscina", "infraestrutura pronta para instalação de uma jacuzzi", "espaço para ofurô".
+W_NEG = re.compile(r"(\bsem|\bn[ãa]o\s+(tem|possui|h[áa])|instala[çc][ãa]o\s+de|preparad[oa]s?\s+para|previs[ãa]o\s+(de|para)|"
+                   r"pontos?\s+(de|para)|espa[çc]o\s+para|possibilidade\s+de|op[çc][ãa]o\s+de)\s+(um|uma|o|a|os|as)?\s*$", re.I)
+PORTAL_SUMMARY = re.compile(r"\bpara\s+(alugar|comprar)\b.*\bm²\s+por\s+R\$|[àa]\s+venda\b.*\bm²\s+por\s+R\$|Entre em contato com", re.I)
+W_SENTENCE = re.compile(r"[.!?;\n•✔✅➡]+|\s[-–—]\s")
+
+
+def _water_level(sent: str, m: re.Match, penthouse: bool) -> str | None:
+    """'apto', 'predio' ou None (banheira no banheiro, não instalado, sem pista) para uma menção dentro da frase."""
+    kind = m.lastgroup
+    before, after = sent[max(0, m.start() - 160):m.start()], sent[m.end():m.end() + 90]
+    if W_NEG.search(before):
+        return None
+    ctx = lambda text: [c for c in W_CTX.finditer(text) if not (kind == "piscina" and c.lastgroup == "bath")]
+    near = next(iter(ctx(after[:40])), None)                 # "piscina privativa", "piscina do condomínio"
+    if near and near.lastgroup in ("priv", "build"):
+        return "apto" if near.lastgroup == "priv" else "predio"
+    # Prédio citado só como endereço ("cobertura no Edifício X, com terraço e piscina") não é contexto de lazer.
+    locative = lambda c: c.lastgroup == "build" and re.search(r"\b(n[oa]s?|d[oa]s?|em|neste|nesse)\s+(\w+\s+)?$", before[:c.start()], re.I)
+    prior = [c for c in ctx(before) if not locative(c)]
+    has_building = any(c.lastgroup == "build" for c in prior + ctx(after))
+    last_build = max((c.start() for c in prior if c.lastgroup == "build"), default=-1)
+    if last_build >= 0:    # frase de lazer do prédio ("Condomínio com piscina na cobertura, academia e spa"), salvo "privativo" depois
+        return "apto" if any(c.lastgroup == "priv" and c.start() > last_build for c in prior) else "predio"
+    for c in list(reversed(prior)) + ctx(after):              # contexto mais próximo: antes da menção, depois dela
+        g = c.lastgroup
+        if g == "weak":
+            if has_building:
+                continue
+            g = "out"
+        return {"priv": "apto", "out": "apto", "build": "predio", "bath": None}[g]
+    # Sem pista na frase: ofurô e jacuzzi quase sempre são do apartamento; piscina só se a frase fala da unidade
+    # de uma cobertura ("O imóvel possui piscina"); spa e hidromassagem soltos ficam de fora.
+    if kind in ("ofuro", "jacuzzi"):
+        return "apto"
+    if kind == "piscina":
+        return "apto" if penthouse and W_UNIT.search(before) else "predio"
+    return None
+
+
+def water(text: str | None, penthouse: bool = False) -> list[str]:
+    """Água no próprio apartamento segundo a descrição: ["piscina privativa", "ofurô", …] ou []."""
+    lines = [ln for ln in (text or "").split("\n") if not PORTAL_SUMMARY.search(ln)]
+    found = []
+    for sent in W_SENTENCE.split("\n".join(lines)):
+        for m in WATER.finditer(sent or ""):
+            if _water_level(sent, m, penthouse) == "apto" and WATER_TAG[m.lastgroup] not in found:
+                found.append(WATER_TAG[m.lastgroup])
+    if len(found) > 1 and "hidromassagem na área externa" in found:
+        found.remove("hidromassagem na área externa")          # "piscina com hidromassagem": é a mesma piscina
+    return sorted(found, key=list(WATER_TAG.values()).index)
+
+
+def water_label(pool: str | None, cached: str | None) -> str | None:
+    """Rótulo final: comodidade do portal (QuintoAndar: piscina privativa) + o que a descrição disse (cached)."""
+    tags = (["piscina privativa"] if pool == "apto" else []) + [t for t in (cached or "").split(" · ") if t]
+    return " · ".join(dict.fromkeys(tags)) or None
 
 
 def leisure(l: Listing, text: str | None) -> dict:

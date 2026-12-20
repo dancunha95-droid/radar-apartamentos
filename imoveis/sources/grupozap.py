@@ -27,6 +27,10 @@ APARTMENT_TYPES = {"APARTMENT", "PENTHOUSE", "FLAT", "DUPLEX", "TRIPLEX", "LOFT"
 # Janela lida por bairro e negócio (mais recentes primeiro). O Viva Real repete o estoque do ZAP,
 # então basta olhar as novidades dele.
 MAX_RESULTS = {"zap": 1200, "vivareal": 240}
+# Só coberturas (sondagem de 20/12: os quatro parâmetros juntos filtram; sozinhos, a API ignora). São poucas por
+# bairro (Itaim: 155 de 13 mil aluguéis), então dá para ler todas, e não só a janela das mais recentes.
+PENTHOUSE_FILTER = {"unitTypes": "APARTMENT", "unitSubTypes": "PENTHOUSE", "unitTypesV3": "PENTHOUSE", "usageTypes": "RESIDENTIAL"}
+MAX_PENTHOUSES = 600
 
 
 # Sondagem de 15/11 (compra, Itaim/VNC): POOL 31–36%, BARBECUE_GRILL 13–25% (em geral do condomínio);
@@ -114,6 +118,7 @@ def parse_listing(item: dict, source: str, business: str) -> Listing | None:
         air_conditioning=True if "AIR_CONDITIONING" in (lst.get("amenities") or []) else None,
         # FURNISHED = mobiliado (PLANNED_FURNITURE são só armários planejados). Sondagem 16/11: ~26% dos aluguéis.
         furnished=True if "FURNISHED" in (lst.get("amenities") or []) else None,
+        penthouse=True if "PENTHOUSE" in unit_types else None,
         **_leisure(set(lst.get("amenities") or [])),
         **_coords(addr),
     )
@@ -175,11 +180,11 @@ def _api_params(cfg: Config, business: str, neighborhood: str, offset: int, rung
     return params
 
 
-def _get_page(http: Http, source: str, params_for, headers) -> dict:
+def _get_page(http: Http, source: str, params_for, headers, tag: str = "") -> dict:
     site = SITES[source]
     last = None
     nb = params_for(0, PAGE_SIZES[0], None)["addressNeighborhood"]
-    key = (source, nb)
+    key = (source, nb + tag)   # tag: busca com filtro extra (coberturas) guarda o próprio degrau
     rung = _working_rung.get(key, 0)
     size_i = PAGE_SIZES.index(_page_size.get(source, PAGE_SIZES[0]))
     sort_i = _sort.get(source, 0)
@@ -211,7 +216,8 @@ def _get_page(http: Http, source: str, params_for, headers) -> dict:
     raise RuntimeError(last)
 
 
-def _fetch_api(http: Http, cfg: Config, source: str, business: str, neighborhood: str) -> list[dict]:
+def _fetch_api(http: Http, cfg: Config, source: str, business: str, neighborhood: str,
+               extra: dict | None = None, limit: int | None = None) -> list[dict]:
     site = SITES[source]
     headers = {
         "x-domain": site["domain"],
@@ -220,10 +226,10 @@ def _fetch_api(http: Http, cfg: Config, source: str, business: str, neighborhood
         "Accept": "application/json",
     }
     items, offset = [], 0
-    while offset < MAX_RESULTS.get(source, 600):
+    while offset < (limit or MAX_RESULTS.get(source, 600)):
         data = _get_page(http, source,
-                         lambda rung, size, sort: _api_params(cfg, business, neighborhood, offset, rung, size, sort),
-                         headers)
+                         lambda rung, size, sort: {**_api_params(cfg, business, neighborhood, offset, rung, size, sort), **(extra or {})},
+                         headers, tag="|coberturas" if extra else "")
         search = data.get("search") or {}
         page = (search.get("result") or {}).get("listings") or []
         items.extend(page)
@@ -252,6 +258,37 @@ def fetch(http: Http, cfg: Config, source: str) -> list[Listing]:
                 l = parse_listing(it, source, business)
                 if l:
                     out[l.key] = l
+            # Com "água no apartamento" exigida, lê também todas as coberturas do bairro (é onde ela costuma estar).
+            # Só no ZAP: o Viva Real repete o mesmo estoque. Uma falha aqui não derruba a coleta do bairro.
+            if cfg.require_water and source == "zap" and items is not None:
+                try:
+                    for it in _fetch_api(http, cfg, source, business, nb, PENTHOUSE_FILTER, MAX_PENTHOUSES):
+                        l = parse_listing(it, source, business)
+                        if l and l.penthouse:
+                            out.setdefault(l.key, l)
+                except Exception as e:
+                    print(f"[aviso] {source}: coberturas de {nb} ({business}): {str(e)[:200]}")
     if not out and errors:
         raise RuntimeError("; ".join(errors))
     return list(out.values())
+
+
+def fetch_description(http: Http, source: str, listing_id: str) -> str | None:
+    """Descrição do anunciante pela API de detalhe (sondagem de 20/12: /v2/listing/{id} responde em JSON; a página
+    do anúncio dá 403 em metade das vezes). None = sem resposta (tente de novo depois); "" = anúncio sem descrição."""
+    site = SITES[source]
+    url = site["api"].rsplit("/listings", 1)[0] + f"/listing/{listing_id}"
+    headers = {"x-domain": site["domain"], "Origin": site["site"], "Referer": site["site"] + "/", "Accept": "application/json"}
+    try:
+        r = http.get(url, params={"includeFields": "listing(id,description)"}, headers=headers, retries=1, timeout=20)
+    except Exception:
+        return None
+    if r.status_code != 200:
+        return None
+    try:
+        lst = r.json().get("listing")
+    except Exception:
+        return None
+    if not isinstance(lst, dict) or not lst.get("id"):
+        return None
+    return str(lst.get("description") or "")

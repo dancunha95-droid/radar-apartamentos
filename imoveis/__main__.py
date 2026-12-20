@@ -27,6 +27,8 @@ CURRENT = ROOT / "data" / "anuncios.json"
 REPORT = ROOT / "ANUNCIOS.md"
 FAIL_ALERT_AFTER = 3   # ciclos seguidos com erro antes de avisar
 REMOVE_AFTER_DAYS = 30
+WATER_TRIES = 4        # coletas tentando ler a descrição de um anúncio antes de desistir dele
+WATER_FAILS_STOP = 15  # leituras seguidas sem resposta: a API de detalhe está fora do ar ou bloqueou; para por esta coleta
 
 
 def now() -> str:
@@ -77,6 +79,28 @@ def collect(cfg: Config, state: dict) -> tuple[dict[str, list[Listing]], dict[st
         results["vivareal"] = [l for l in results["vivareal"] if l.id not in zap_ids]
     state["zuk_rejected"] = sorted(rejected)[-2000:]
     return results, errors
+
+
+def water_unknown(l: Listing, entry: dict | None) -> bool:
+    """Falta ler a descrição para saber se há piscina, ofurô ou jacuzzi no apartamento? Só ZAP/Viva Real têm
+    descrição; o QuintoAndar informa a piscina privativa nas comodidades e não diz nada sobre ofurô/jacuzzi."""
+    entry = entry or {}
+    return (l.source in ("zap", "vivareal") and l.business != "leilao" and l.pool != "apto"
+            and "agua" not in entry and entry.get("agua_n", 0) < WATER_TRIES)
+
+
+def note_water(entry: dict, l: Listing, text: str | None) -> None:
+    """Guarda no estado o que a descrição disse ("" = lida, nada no apartamento) ou conta a tentativa sem resposta."""
+    if text is None:
+        entry["agua_n"] = entry.get("agua_n", 0) + 1
+    else:
+        entry["agua"] = " · ".join(details.water(text, bool(l.penthouse)))
+        entry.pop("agua_n", None)
+
+
+def water_of(l: Listing, seen: dict) -> str | None:
+    """Rótulo da água no próprio apartamento ("piscina privativa · ofurô") ou None."""
+    return details.water_label(l.pool, (seen.get(l.key) or {}).get("agua"))
 
 
 def write_report(listings: list[Listing], cfg: Config) -> None:
@@ -272,7 +296,13 @@ def run(dry_run: bool = False) -> int:
     keep_nb = lambda n: bool(cfg.area_polygon) or n in cfg.neighborhoods_norm
     state["initialized_nbs"] = {s: [n for n in v if keep_nb(n)] for s, v in state["initialized_nbs"].items()}
 
-    new_items, drops, first_load = [], [], {}
+    # Cobertura mudou (bairro incluído ou área redesenhada): o que passa a ser visto por causa disso já estava no
+    # ar, então entra calado como carga inicial nesta coleta, do mesmo jeito que um bairro novo.
+    scope = json.dumps([sorted(cfg.neighborhoods_norm), sorted(cfg.extra_neighborhoods_norm), cfg.area_polygon])
+    scope_changed = bool(state["initialized"]) and state.get("escopo", scope if not cfg.area_polygon else None) != scope
+    state["escopo"] = scope
+
+    new_items, drops, first_load, initial_items = [], [], {}, []
     # Unidades já conhecidas (qualquer fonte): republicação ou cópia em outro portal não gera alerta.
     catalog = dashboard._load(dashboard.CATALOG, {})
     known_units = {dedupe.key(d) for k, d in catalog.items() if k in state["seen"]} - {None}
@@ -286,10 +316,11 @@ def run(dry_run: bool = False) -> int:
             if prev is None:
                 unit = dedupe.key(l.to_dict())
                 # Leilão não tem carga inicial calada: lote é raro e tem data; o que já existe também interessa.
-                initializing = source not in AUCTION_SOURCES and (src_new or norm(l.neighborhood) not in nbs_done)
+                initializing = source not in AUCTION_SOURCES and (src_new or scope_changed or norm(l.neighborhood) not in nbs_done)
                 if initializing:
                     label = source if src_new else f"{source} ({l.neighborhood})"
                     first_load[label] = first_load.get(label, 0) + 1
+                    initial_items.append(l)
                 elif unit and unit in known_units:
                     if cfg.in_budget(l):
                         dup_skipped += 1
@@ -374,24 +405,68 @@ def run(dry_run: bool = False) -> int:
     in_area = lambda l: (not cfg.area_polygon or (geo.inside(l.lat, l.lon, cfg.area_polygon) if l.lat and l.lon else cfg.area_keep_unknown))
     auction_area = cfg.auction_min_area if cfg.auction_min_area is not None else cfg.alert_min_area
     # Leilão: critérios mais amplos (área própria; área desconhecida passa; sem mínimo de quartos).
-    big = lambda l: (((not auction_area or l.area is None or l.area >= auction_area) and in_area(l)) if l.business == "leilao" else
-                     ((not cfg.alert_min_area or (l.area is not None and l.area >= cfg.alert_min_area))
-                      and (not cfg.alert_min_bedrooms or l.bedrooms is None or l.bedrooms >= cfg.alert_min_bedrooms)
-                      and (not cfg.require_furnished or l.furnished is True)
-                      and (not cfg.require_ac or l.air_conditioning is True)
-                      and in_area(l)))
+    # big0 = critérios do anúncio em si; a água no apartamento (que depende da descrição) entra em big, mais abaixo.
+    big0 = lambda l: (((not auction_area or l.area is None or l.area >= auction_area) and in_area(l)) if l.business == "leilao" else
+                      ((not cfg.alert_min_area or (l.area is not None and l.area >= cfg.alert_min_area))
+                       and (not cfg.alert_min_bedrooms or l.bedrooms is None or l.bedrooms >= cfg.alert_min_bedrooms)
+                       and (not cfg.require_furnished or l.furnished is True)
+                       and (not cfg.require_ac or l.air_conditioning is True)
+                       and in_area(l)))
+    alertable0 = lambda l: (l.business in cfg.immediate or l.business in cfg.digest) and big0(l)
+    seen = state["seen"]
+    by_key = {l.key: l for ls in results.values() for l in ls}
+    # Água no apartamento exigida: anúncio novo nos critérios cuja descrição ainda não foi lida espera na fila
+    # (até WATER_TRIES coletas) em vez de se perder; entra como "novo" na coleta em que a leitura confirmar.
+    new_keys = {l.key for l in new_items}
+    waiting = ([by_key[k] for k in state.get("agua_fila", []) if k in by_key and k not in new_keys
+                and alertable0(by_key[k]) and cfg.in_budget(by_key[k])] if cfg.require_water else [])
     # Destaques (⭐ andar alto / vista livre / perto de parque) de quem pode gerar aviso: dados da busca para todos;
-    # descrição (página do anúncio) só dos primeiros 20.
-    alertable = lambda l: (l.business in cfg.immediate or l.business in cfg.digest) and big(l)
+    # descrição só dos primeiros 20 (e de todos os que ainda dependem dela para a água no apartamento).
     stars: dict[str, list[str]] = {}
-    if cfg.highlight or cfg.park_max_m:
-        cand = {l.key: l for l in [l for l in new_items if alertable(l)] + [x[0] for x in drops + bargains if alertable(x[0])]}
-        http_d = Http(1.0, 2.0)
+    tried: set[str] = set()          # descrições pedidas nesta coleta (uma tentativa por anúncio e coleta)
+    discovered: list[Listing] = []   # já conhecidos em que a leitura da descrição achou água no apartamento
+    http_d = None
+    if cfg.highlight or cfg.park_max_m or cfg.require_water:
+        cand = {l.key: l for l in [l for l in new_items if alertable0(l)] + waiting + [x[0] for x in drops + bargains if alertable0(x[0])]}
+        http_d = Http(0.5, 1.0)
         for i, l in enumerate(cand.values()):
-            text = details.fetch_description(http_d, l) if cfg.highlight and i < 20 and not dry_run else None
-            tags = details.highlights(l, text, cfg.park_max_m, cfg.highlight_kinds)
+            need_water = cfg.require_water and water_unknown(l, seen.get(l.key))
+            text = details.fetch_description(http_d, l) if ((cfg.highlight and i < 20) or need_water) and not dry_run else None
+            if need_water and not dry_run:
+                note_water(seen[l.key], l, text)
+                tried.add(l.key)
+            tags = details.highlights(l, text, cfg.park_max_m, cfg.highlight_kinds) if cfg.highlight or cfg.park_max_m else []
             if tags:   # lazer do prédio só acompanha quem já tem destaque
                 stars[l.key] = tags + details.extras(l, text, cfg.highlight_kinds)
+    # Descrições dos demais anúncios, aos poucos (avisos.descricoes_por_coleta): coberturas primeiro, depois quem
+    # passa nos critérios de aviso, depois o resto do mercado. É o que alimenta o filtro do painel e do mapa.
+    if cfg.require_water and not dry_run:
+        todo = [l for l in by_key.values() if l.key not in tried and water_unknown(l, seen.get(l.key))]
+        todo.sort(key=lambda l: (not l.penthouse, not (big0(l) and cfg.in_budget(l)), not in_area(l), seen[l.key].get("agua_n", 0)))
+        fails = 0
+        for l in todo[:max(0, cfg.desc_budget - len(tried))]:
+            text = details.fetch_description(http_d, l)
+            note_water(seen[l.key], l, text)
+            if seen[l.key].get("agua"):
+                discovered.append(l)
+            fails = fails + 1 if text is None else 0
+            if fails >= WATER_FAILS_STOP:
+                print(f"[aviso] descrições: {fails} leituras seguidas sem resposta; continua na próxima coleta", file=sys.stderr)
+                break
+        left = sum(1 for l in by_key.values() if water_unknown(l, seen.get(l.key)))
+        print(f"água no apto: {sum(1 for l in by_key.values() if water_of(l, seen))} com, {left} descrições por ler")
+    water_ok = lambda l: not cfg.require_water or l.business == "leilao" or bool(water_of(l, seen))
+    big = lambda l: big0(l) and water_ok(l)
+    if cfg.require_water:
+        state["agua_fila"] = ([l.key for l in new_items + waiting if alertable0(l) and cfg.in_budget(l) and water_unknown(l, seen.get(l.key))]
+                              + [k for k in state.get("agua_fila", []) if k.split(":", 1)[0] not in results and k in seen])   # fonte falhou: mantém
+        new_items = new_items + [l for l in waiting if water_ok(l)]
+    # Já estavam no ar e só agora se sabe que têm água no apartamento (carga inicial de bairro/área nova, ou descrição
+    # lida depois): um aviso próprio, para não se perderem por não serem "novos".
+    new_keys = {l.key for l in new_items}
+    existing = list({l.key: l for l in initial_items + discovered
+                     if cfg.require_water and l.key not in new_keys and l.business in cfg.immediate
+                     and big(l) and cfg.in_budget(l)}.values())
     passes_new = lambda l: not cfg.new_require_highlight or l.key in stars or l.business == "leilao"   # leilão não exige destaque
     has_auction = any(l.business == "leilao" for l in new_items + [x[0] for x in drops])
     itbi_ix = leilao.ItbiIndex() if has_auction else None
@@ -428,10 +503,13 @@ def run(dry_run: bool = False) -> int:
         star_first = lambda key: 0 if key in stars else 1
         new_items.sort(key=lambda l: star_first(l.key))
         bargains.sort(key=lambda x: (star_first(x[0].key), x[1].pct))
-    star_note = lambda l: ("⭐ " + cap1(" · ".join(stars[l.key]))) if l.key in stars else ""
+    def star_note(l):   # 💧 água no apartamento (quando exigida) e ⭐ destaques, sem repetir a piscina privativa
+        water = (water_of(l, seen) or "") if cfg.require_water else ""
+        tags = [t for t in stars.get(l.key, []) if t not in water.split(" · ")]
+        return " · ".join(x for x in ("💧 " + cap1(water) if water else "", "⭐ " + cap1(" · ".join(tags)) if tags else "") if x)
 
     # Esquece anúncios sumidos há muito tempo (só de fontes que funcionaram neste ciclo).
-    cutoff = datetime.now(timezone.utc).timestamp() - REMOVE_AFTER_DAYS * 86400
+    cutoff = datetime.fromisoformat(ts).timestamp() - REMOVE_AFTER_DAYS * 86400   # relógio da coleta (ts)
     for key in list(state["seen"]):
         src = key.split(":", 1)[0]
         if src in results and datetime.fromisoformat(state["seen"][key]["last_seen"]).timestamp() < cutoff:
@@ -452,6 +530,8 @@ def run(dry_run: bool = False) -> int:
     state["last_errors"] = errors
 
     if dry_run:
+        for l in existing:
+            print("JÁ NO AR, COM ÁGUA NO APTO:", describe(l, star_note(l))[0])
         for l in new_items:
             print("NOVO:", describe(l)[0])
         for l, g, old in bargains:
@@ -477,6 +557,10 @@ def run(dry_run: bool = False) -> int:
         if stars:
             subject += f" · ⭐ {sum(1 for l in new_items if l.key in stars)} com destaque"
         notifier.send(subject, [describe(l, star_note(l)) for l in new_items])
+    if existing:
+        n = len(existing)
+        notifier.send(f"💧 {n} apartamento{'s' if n > 1 else ''} que já estava{'m' if n > 1 else ''} no ar e te{'m' if n == 1 else 'êm'} piscina, ofurô ou jacuzzi no apê",
+                      [describe(l, star_note(l)) for l in existing])
     if drops:
         items = [describe(l, " · ".join(x for x in (star_note(l), f"{why}: {brl(old)} → {brl(l.ref_price)} (−{(1 - l.ref_price / old) * 100:.0f}%)") if x)) for l, old, why in drops]
         notifier.send(f"📉 {len(drops)} anúncio(s) baixaram de preço", items)

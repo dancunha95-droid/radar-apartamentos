@@ -79,6 +79,7 @@ class Listing:
     furnished: bool | None = None          # mobiliado: True/False informado pelo portal, None desconhecido
     pool: str | None = None                # piscina informada pelo portal: "apto" (privativa) ou "predio" (condomínio)
     bbq: str | None = None                 # churrasqueira: "apto" (na varanda/da unidade) ou "predio" (condomínio)
+    penthouse: bool | None = None          # cobertura, segundo o portal (ZAP/Viva Real: PENTHOUSE; QuintoAndar: tipo)
     # Leilão / venda de banco (price = lance do próximo leilão ou preço de venda)
     appraisal: float | None = None         # valor de avaliação do edital
     rounds: list | None = None             # [{"n": 1, "date": "AAAA-MM-DD", "bid": 1234.0}, ...]
@@ -146,6 +147,11 @@ class Config:
     highlight_kinds: frozenset | None = None   # quais destaques contam (avisos.destaques); None = padrão de details.py
     require_furnished: bool = False        # avisos só de anúncios marcados como mobiliados pelo portal
     require_ac: bool = False               # avisos só de anúncios com ar-condicionado informado pelo portal
+    # Água no próprio apartamento (piscina privativa, ofurô, jacuzzi ou spa; banheira de hidromassagem no banheiro
+    # não conta): avisos só com ela, e o painel e o mapa abrem filtrados. Vem da comodidade do portal (QuintoAndar)
+    # ou da descrição do anúncio (ZAP/Viva Real), lida aos poucos: desc_budget descrições por coleta.
+    require_water: bool = False
+    desc_budget: int = 150
 
     @property
     def neighborhoods_norm(self) -> set[str]:
@@ -203,6 +209,8 @@ class Config:
             highlight_kinds=_kinds((raw.get("avisos") or {}).get("destaques")),
             require_furnished=bool((raw.get("avisos") or {}).get("exigir_mobiliado", False)),
             require_ac=bool((raw.get("avisos") or {}).get("exigir_ar_condicionado", False)),
+            require_water=bool((raw.get("avisos") or {}).get("exigir_agua_no_apto", False)),
+            desc_budget=int((raw.get("avisos") or {}).get("descricoes_por_coleta", 150)),
             area_polygon=(((raw.get("area_de_interesse") or {}).get("poligono") or [])
                           if (raw.get("area_de_interesse") or {}).get("ativo") else []),
             area_keep_unknown=bool((raw.get("area_de_interesse") or {}).get("avisar_sem_coordenadas", True)),
