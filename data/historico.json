@@ -605,17 +605,17 @@
     "price": 12500
    },
    "aluguel|Outros na área": {
-    "n": 463,
-    "ppm2": 124.48,
+    "n": 464,
+    "ppm2": 124.39,
     "price": 15000
    },
    "aluguel|Itaim Bibi": {
-    "n": 757,
-    "ppm2": 123.33,
+    "n": 759,
+    "ppm2": 122.79,
     "price": 15000
    },
    "aluguel|Vila Nova Conceição": {
-    "n": 863,
+    "n": 867,
     "ppm2": 154.77,
     "price": 16000
    }
