@@ -626,23 +626,23 @@
   "rent_basis": "total",
   "groups": {
    "aluguel|Jardim Paulista": {
-    "n": 964,
-    "ppm2": 101.19,
+    "n": 962,
+    "ppm2": 101.33,
     "price": 12500
    },
    "aluguel|Outros na área": {
-    "n": 457,
+    "n": 459,
     "ppm2": 123.9,
     "price": 15000
    },
    "aluguel|Itaim Bibi": {
-    "n": 768,
+    "n": 770,
     "ppm2": 122.84,
     "price": 15000
    },
    "aluguel|Vila Nova Conceição": {
-    "n": 871,
-    "ppm2": 154.17,
+    "n": 874,
+    "ppm2": 154.21,
     "price": 16000
    }
   }
