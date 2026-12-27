@@ -740,13 +740,13 @@
     "price": 15000
    },
    "aluguel|Vila Nova Conceição": {
-    "n": 892,
-    "ppm2": 154.0,
-    "price": 15800
+    "n": 893,
+    "ppm2": 154.03,
+    "price": 15890
    },
    "aluguel|Itaim Bibi": {
-    "n": 798,
-    "ppm2": 122.58,
+    "n": 797,
+    "ppm2": 122.64,
     "price": 15000
    }
   }
