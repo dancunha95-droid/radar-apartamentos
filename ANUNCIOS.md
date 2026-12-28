@@ -1,8 +1,8 @@
 # Anúncios atuais dentro dos critérios
 
-Atualizado em 28/12/2026 13:57 UTC · 1032 anúncios. Orçamento: compra até sem limite, aluguel até R$ 12.000/mês. Critérios em [`config.yaml`](config.yaml).
+Atualizado em 28/12/2026 21:06 UTC · 1030 anúncios. Orçamento: compra até sem limite, aluguel até R$ 12.000/mês. Critérios em [`config.yaml`](config.yaml).
 
-## Aluguel (1032)
+## Aluguel (1030)
 
 | Bairro | Área | Preço | Quartos | Fonte | Link |
 |---|---|---|---|---|---|
@@ -27,6 +27,7 @@ Atualizado em 28/12/2026 13:57 UTC · 1032 anúncios. Orçamento: compra até se
 | Itaim Bibi | 70 m² | R$ 4.879/mês | 1 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-1-quarto-com-cozinha-itaim-bibi-zona-sul-sao-paulo-sp-70m2-id-2927247624/) |
 | Jardim Paulista | 86 m² | R$ 5.040/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/894718758) |
 | Vila Olímpia | 72 m² | R$ 5.077/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895640417) |
+| Jardim Paulista | 88 m² | R$ 5.084/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-jardim-paulista-zona-sul-sao-paulo-sp-88m2-id-2928267132/) |
 | Vila Nova Conceição | 100 m² | R$ 5.151/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-cozinha-vila-nova-conceicao-zona-sul-sao-paulo-sp-100m2-id-2921151221/) |
 | Itaim Bibi | 70 m² | R$ 5.155/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-cozinha-itaim-bibi-zona-sul-sao-paulo-sp-70m2-id-2927491331/) |
 | Jardim Paulista | 100 m² | R$ 5.176/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-jardim-paulista-zona-sul-sao-paulo-sp-100m2-id-2928587429/) |
@@ -148,6 +149,7 @@ Atualizado em 28/12/2026 13:57 UTC · 1032 anúncios. Orçamento: compra até se
 | Vila Nova Conceição | 70 m² | R$ 6.700/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-com-piscina-vila-nova-conceicao-zona-sul-sao-paulo-sp-70m2-id-2924010145/) |
 | Itaim Bibi | 83 m² | R$ 6.706/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/893195776) |
 | Itaim Bibi | 74 m² | R$ 6.733/mês | 1 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895411326) |
+| Jardim Paulista | 300 m² | R$ 6.750/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-mobiliado-jardim-paulista-zona-sul-sao-paulo-sp-300m2-id-2929262823/) |
 | Itaim Bibi | 97 m² | R$ 6.750/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-itaim-bibi-zona-sul-sao-paulo-sp-97m2-id-2925635802/) |
 | Itaim Bibi | 87 m² | R$ 6.752/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-com-jardim-itaim-bibi-zona-sul-sao-paulo-sp-87m2-id-2924114451/) |
 | Jardim Paulista | 80 m² | R$ 6.756/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/894393870) |
@@ -212,7 +214,6 @@ Atualizado em 28/12/2026 13:57 UTC · 1032 anúncios. Orçamento: compra até se
 | Vila Nova Conceição | 70 m² | R$ 7.155/mês | 1 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/894769931) |
 | Jardim Paulista | 72 m² | R$ 7.161/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/894307925) |
 | Vila Nova Conceição | 88 m² | R$ 7.180/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-com-ar-condicionado-vila-nova-conceicao-zona-sul-sao-paulo-sp-88m2-id-2925944728/) |
-| Jardim Paulista | 111 m² | R$ 7.187/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/893183991) |
 | Consolação | 80 m² | R$ 7.196/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-com-area-de-servico-jardim-america-zona-sul-sao-paulo-sp-80m2-id-2901714070/) |
 | Itaim Bibi | 90 m² | R$ 7.200/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-com-piscina-itaim-bibi-zona-sul-sao-paulo-sp-90m2-id-2928137864/) |
 | Jardim Paulista | 70 m² | R$ 7.208/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-flat-2-quartos-mobiliado-jardim-paulista-zona-sul-sao-paulo-sp-70m2-id-2927417761/) |
@@ -369,7 +370,6 @@ Atualizado em 28/12/2026 13:57 UTC · 1032 anúncios. Orçamento: compra até se
 | Itaim Bibi | 88 m² | R$ 8.100/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-com-academia-itaim-bibi-zona-sul-sao-paulo-sp-88m2-id-2924697164/) |
 | Vila Nova Conceição | 72 m² | R$ 8.100/mês | 1 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-1-quarto-mobiliado-vila-nova-conceicao-zona-sul-sao-paulo-sp-72m2-id-2926198317/) |
 | Vila Nova Conceição | 87 m² | R$ 8.100/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-mobiliado-vila-nova-conceicao-zona-sul-sao-paulo-sp-87m2-id-2927601501/) |
-| Jardim Paulista | 100 m² | R$ 8.122/mês | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/892873310) |
 | Vila Nova Conceição | 83 m² | R$ 8.132/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-mobiliado-vila-olimpia-zona-sul-sao-paulo-sp-83m2-id-2927612819/) |
 | Jardim Paulista | 107 m² | R$ 8.143/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-academia-jardim-paulista-zona-sul-sao-paulo-sp-107m2-id-2922944635/) |
 | Vila Olímpia | 78 m² | R$ 8.144/mês | 1 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/892999266) |
@@ -386,9 +386,9 @@ Atualizado em 28/12/2026 13:57 UTC · 1032 anúncios. Orçamento: compra até se
 | Itaim Bibi | 72 m² | R$ 8.200/mês | 1 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-1-quarto-mobiliado-itaim-bibi-zona-sul-sao-paulo-sp-72m2-id-2928622046/) |
 | Vila Nova Conceição | 72 m² | R$ 8.200/mês | 1 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-1-quarto-mobiliado-vila-nova-conceicao-zona-sul-sao-paulo-sp-72m2-id-2927895114/) |
 | Vila Nova Conceição | 72 m² | R$ 8.200/mês | 1 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-1-quarto-mobiliado-vila-nova-conceicao-zona-sul-sao-paulo-sp-72m2-id-2927614214/) |
+| Vila Nova Conceição | 78 m² | R$ 8.200/mês | 1 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-1-quarto-com-piscina-vila-olimpia-zona-sul-sao-paulo-sp-78m2-id-2927789988/) |
 | Vila Nova Conceição | 72 m² | R$ 8.200/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-vila-nova-conceicao-zona-sul-sao-paulo-sp-72m2-id-2927484619/) |
 | Vila Nova Conceição | 74 m² | R$ 8.200/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-com-piscina-vila-olimpia-zona-sul-sao-paulo-sp-74m2-id-2927973737/) |
-| Vila Nova Conceição | 78 m² | R$ 8.200/mês | 1 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-1-quarto-com-piscina-vila-olimpia-zona-sul-sao-paulo-sp-78m2-id-2927789988/) |
 | Vila Nova Conceição | 77 m² | R$ 8.200/mês | 1 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-1-quarto-com-piscina-vila-nova-conceicao-zona-sul-sao-paulo-sp-77m2-id-2924113735/) |
 | Vila Nova Conceição | 75 m² | R$ 8.200/mês | 1 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-1-quarto-com-piscina-vila-nova-conceicao-zona-sul-sao-paulo-sp-75m2-id-2923621761/) |
 | Jardim Paulista | 163 m² | R$ 8.214/mês | 4 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-4-quartos-com-cozinha-jardim-paulista-zona-sul-sao-paulo-sp-163m2-id-2924528100/) |
@@ -421,7 +421,6 @@ Atualizado em 28/12/2026 13:57 UTC · 1032 anúncios. Orçamento: compra até se
 | Itaim Bibi | 93 m² | R$ 8.349/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895812000) |
 | Vila Nova Conceição | 90 m² | R$ 8.350/mês | 1 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-flat-1-quarto-mobiliado-vila-olimpia-zona-sul-sao-paulo-sp-90m2-id-2928113465/) |
 | Vila Nova Conceição | 90 m² | R$ 8.350/mês | 1 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-flat-1-quarto-mobiliado-vila-olimpia-zona-sul-sao-paulo-sp-90m2-id-2923568799/) |
-| Jardim Paulista | 99 m² | R$ 8.355/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/892841680) |
 | Jardim Paulista | 105 m² | R$ 8.358/mês | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/894577553) |
 | Jardim Paulista | 117 m² | R$ 8.363/mês | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895648797) |
 | Itaim Bibi | 90 m² | R$ 8.374/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-itaim-bibi-zona-sul-sao-paulo-sp-90m2-id-2927623752/) |
@@ -460,6 +459,7 @@ Atualizado em 28/12/2026 13:57 UTC · 1032 anúncios. Orçamento: compra até se
 | Jardim Europa | 95 m² | R$ 8.506/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-com-academia-itaim-bibi-zona-sul-sao-paulo-sp-95m2-id-2851163335/) |
 | Jardim Europa | 78 m² | R$ 8.506/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-com-academia-itaim-bibi-zona-sul-sao-paulo-sp-78m2-id-2814678927/) |
 | Vila Nova Conceição | 72 m² | R$ 8.521/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-mobiliado-vila-nova-conceicao-zona-sul-sao-paulo-sp-72m2-id-2928552518/) |
+| Jardim Paulista | 100 m² | R$ 8.530/mês | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/892873310) |
 | Itaim Bibi | 187 m² | R$ 8.534/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-playground-itaim-bibi-zona-sul-sao-paulo-sp-187m2-id-2924296030/) |
 | Itaim Bibi | 105 m² | R$ 8.556/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895525949) |
 | Jardim Paulista | 72 m² | R$ 8.561/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-mobiliado-jardim-america-zona-sul-sao-paulo-sp-72m2-id-2926599092/) |
@@ -510,7 +510,6 @@ Atualizado em 28/12/2026 13:57 UTC · 1032 anúncios. Orçamento: compra até se
 | Itaim Bibi | 98 m² | R$ 8.800/mês | 1 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-1-quarto-mobiliado-itaim-bibi-zona-sul-sao-paulo-sp-98m2-id-2924381790/) |
 | Vila Nova Conceição | 85 m² | R$ 8.800/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-com-academia-vila-nova-conceicao-zona-sul-sao-paulo-sp-85m2-id-2928540521/) |
 | Vila Nova Conceição | 112 m² | R$ 8.800/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-cozinha-vila-olimpia-zona-sul-sao-paulo-sp-112m2-id-2926540313/) |
-| Vila Nova Conceição | 105 m² | R$ 8.800/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-academia-vila-nova-conceicao-zona-sul-sao-paulo-sp-105m2-id-2922465069/) |
 | Vila Nova Conceição | 76 m² | R$ 8.820/mês | 1 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-1-quarto-mobiliado-vila-olimpia-zona-sul-sao-paulo-sp-76m2-id-2927622638/) |
 | Itaim Bibi | 70 m² | R$ 8.823/mês | 1 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895634950) |
 | Jardim Europa | 70 m² | R$ 8.830/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-flat-2-quartos-mobiliado-itaim-bibi-zona-sul-sao-paulo-sp-70m2-id-2928482326/) |
@@ -527,10 +526,10 @@ Atualizado em 28/12/2026 13:57 UTC · 1032 anúncios. Orçamento: compra até se
 | Itaim Bibi | 98 m² | R$ 8.929/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-itaim-bibi-zona-sul-sao-paulo-sp-98m2-id-2925715612/) |
 | Jardim Europa | 70 m² | R$ 8.950/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-flat-2-quartos-mobiliado-itaim-bibi-zona-sul-sao-paulo-sp-70m2-id-2928147251/) |
 | Itaim Bibi | 134 m² | R$ 8.956/mês | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/894428680) |
+| Itaim Bibi | 90 m² | R$ 8.957/mês | 1 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/892846305) |
 | Jardim Paulista | 106 m² | R$ 8.957/mês | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/893390089) |
 | Cerqueira César | 90 m² | R$ 8.958/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-com-armario-embutido-jardim-america-zona-sul-sao-paulo-sp-90m2-id-2915198088/) |
 | Itaim Bibi | 120 m² | R$ 8.958/mês | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895493973) |
-| Jardim Paulista | 78 m² | R$ 8.980/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-jardim-paulista-zona-sul-sao-paulo-sp-78m2-id-2927491429/) |
 | Vila Nova Conceição | 95 m² | R$ 8.982/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-cozinha-vila-olimpia-zona-sul-sao-paulo-sp-95m2-id-2927791215/) |
 | Jardim Paulista | 90 m² | R$ 9.000/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-com-piscina-jardim-paulista-zona-sul-sao-paulo-sp-90m2-id-2925561355/) |
 | Itaim Bibi | 95 m² | R$ 9.000/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-mobiliado-itaim-bibi-zona-sul-sao-paulo-sp-95m2-id-2928460119/) |
@@ -624,6 +623,7 @@ Atualizado em 28/12/2026 13:57 UTC · 1032 anúncios. Orçamento: compra até se
 | Itaim Bibi | 99 m² | R$ 9.556/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-com-elevador-itaim-bibi-zona-sul-sao-paulo-sp-99m2-id-2928052345/) |
 | Vila Nova Conceição | 98 m² | R$ 9.566/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/894422945) |
 | Itaim Bibi | 115 m² | R$ 9.580/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-academia-itaim-bibi-zona-sul-sao-paulo-sp-115m2-id-2926804532/) |
+| Jardim Paulista | 114 m² | R$ 9.600/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-jardim-paulista-zona-sul-sao-paulo-sp-114m2-id-2922005294/) |
 | Vila Nova Conceição | 70 m² | R$ 9.600/mês | 1 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-flat-1-quarto-mobiliado-itaim-bibi-zona-sul-sao-paulo-sp-70m2-id-2923571100/) |
 | Itaim Bibi | 99 m² | R$ 9.623/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895849834) |
 | Itaim Bibi | 103 m² | R$ 9.633/mês | 1 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-1-quarto-com-armario-de-cozinha-itaim-bibi-zona-sul-sao-paulo-sp-103m2-id-2927046931/) |
@@ -806,7 +806,6 @@ Atualizado em 28/12/2026 13:57 UTC · 1032 anúncios. Orçamento: compra até se
 | Chácara Itaim | 130 m² | R$ 10.689/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895783482) |
 | Jardim Paulista | 114 m² | R$ 10.700/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-mobiliado-jardim-paulista-zona-sul-sao-paulo-sp-114m2-id-2926583435/) |
 | Jardim Paulista | 115 m² | R$ 10.700/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-ar-condicionado-jardim-paulista-zona-sul-sao-paulo-sp-115m2-id-2926390320/) |
-| Jardim Paulista | 120 m² | R$ 10.700/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-jardim-paulista-zona-sul-sao-paulo-sp-120m2-id-2928465412/) |
 | Jardim Paulista | 114 m² | R$ 10.700/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-com-ar-condicionado-jardim-america-zona-sul-sao-paulo-sp-114m2-id-2925149308/) |
 | Jardim Paulista | 114 m² | R$ 10.700/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-jardim-paulista-zona-sul-sao-paulo-sp-114m2-id-2926979619/) |
 | Jardim Paulista | 120 m² | R$ 10.700/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-mobiliado-jardim-america-zona-sul-sao-paulo-sp-120m2-id-2925925149/) |
@@ -819,6 +818,7 @@ Atualizado em 28/12/2026 13:57 UTC · 1032 anúncios. Orçamento: compra até se
 | Itaim Bibi | 187 m² | R$ 10.740/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-armario-de-cozinha-itaim-bibi-zona-sul-sao-paulo-sp-187m2-id-2924701293/) |
 | Itaim Bibi | 187 m² | R$ 10.740/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-itaim-bibi-zona-sul-sao-paulo-sp-187m2-id-2923257116/) |
 | Jardim Paulista | 108 m² | R$ 10.742/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-com-academia-jardim-america-zona-sul-sao-paulo-sp-108m2-id-2888427773/) |
+| Jardim Paulista | 120 m² | R$ 10.750/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-jardim-paulista-zona-sul-sao-paulo-sp-120m2-id-2927669517/) |
 | Jardim Paulista | 130 m² | R$ 10.753/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895346856) |
 | Cerqueira César | 100 m² | R$ 10.767/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/893525017) |
 | Jardim Paulista | 105 m² | R$ 10.775/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-mobiliado-jardim-america-zona-sul-sao-paulo-sp-105m2-id-2885581601/) |
@@ -901,7 +901,6 @@ Atualizado em 28/12/2026 13:57 UTC · 1032 anúncios. Orçamento: compra até se
 | Vila Nova Conceição | 100 m² | R$ 11.151/mês | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/894771039) |
 | Itaim Bibi | 100 m² | R$ 11.163/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-itaim-bibi-zona-sul-sao-paulo-sp-100m2-id-2927073114/) |
 | Jardim Paulista | 98 m² | R$ 11.166/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/894163969) |
-| Jardim Paulista | 90 m² | R$ 11.173/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-jardim-paulista-zona-sul-sao-paulo-sp-90m2-id-2914906548/) |
 | Itaim Bibi | 164 m² | R$ 11.180/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-area-de-lazer-itaim-bibi-zona-sul-sao-paulo-sp-164m2-id-2924913317/) |
 | Vila Nova Conceição | 70 m² | R$ 11.187/mês | 1 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/892770198) |
 | Jardim Paulista | 150 m² | R$ 11.200/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-jardim-america-zona-sul-sao-paulo-sp-150m2-id-2922297127/) |
@@ -930,7 +929,7 @@ Atualizado em 28/12/2026 13:57 UTC · 1032 anúncios. Orçamento: compra até se
 | Cerqueira César | 216 m² | R$ 11.409/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-armario-de-cozinha-jardim-paulista-zona-sul-sao-paulo-sp-216m2-id-2927629451/) |
 | Cerqueira César | 216 m² | R$ 11.409/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-salao-de-jogos-cerqueira-cesar-centro-sao-paulo-sp-216m2-id-2929191520/) |
 | Cerqueira César | 216 m² | R$ 11.409/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-mobiliado-jardim-paulista-zona-sul-sao-paulo-sp-216m2-id-2832178920/) |
-| Cerqueira César | 216 m² | R$ 11.409/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-jardim-paulista-zona-sul-sao-paulo-sp-216m2-id-2827020774/) |
+| Cerqueira César | 216 m² | R$ 11.409/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-zelador-jardim-paulista-zona-sul-sao-paulo-sp-216m2-id-2827020774/) |
 | Cerqueira César | 216 m² | R$ 11.409/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-jardim-america-zona-sul-sao-paulo-sp-216m2-id-2926920756/) |
 | Cerqueira César | 216 m² | R$ 11.410/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-area-de-servico-cerqueira-cesar-centro-sao-paulo-sp-216m2-id-2919969643/) |
 | Vila Nova Conceição | 80 m² | R$ 11.430/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-flat-2-quartos-mobiliado-itaim-bibi-zona-sul-sao-paulo-sp-80m2-id-2923571097/) |
@@ -974,10 +973,8 @@ Atualizado em 28/12/2026 13:57 UTC · 1032 anúncios. Orçamento: compra até se
 | Jardim Europa | 131 m² | R$ 11.600/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-cozinha-itaim-bibi-zona-sul-sao-paulo-sp-131m2-id-2911347549/) |
 | Jardim Europa | 141 m² | R$ 11.600/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-academia-itaim-bibi-zona-sul-sao-paulo-sp-141m2-id-2927789989/) |
 | Itaim Bibi | 84 m² | R$ 11.608/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/894503607) |
-| Itaim Bibi | 125 m² | R$ 11.615/mês | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895841022) |
 | Vila Nova Conceição | 72 m² | R$ 11.616/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/892946391) |
 | Jardim Paulista | 127 m² | R$ 11.621/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-mobiliado-jardim-paulista-zona-sul-sao-paulo-sp-127m2-id-2924554408/) |
-| Vila Nova Conceição | 100 m² | R$ 11.631/mês | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/893229495) |
 | Itaim Bibi | 167 m² | R$ 11.635/mês | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895531487) |
 | Jardim Europa | 70 m² | R$ 11.640/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-jardim-europa-zona-oeste-sao-paulo-sp-70m2-id-2918659040/) |
 | Cerqueira César | 125 m² | R$ 11.645/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895895168) |
@@ -1012,6 +1009,7 @@ Atualizado em 28/12/2026 13:57 UTC · 1032 anúncios. Orçamento: compra até se
 | Jardim Paulista | 115 m² | R$ 11.847/mês | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/894337452) |
 | Jardim Paulista | 114 m² | R$ 11.850/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-mobiliado-jardim-paulista-zona-sul-sao-paulo-sp-114m2-id-2926284001/) |
 | Itaim Bibi | 70 m² | R$ 11.880/mês | 1 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-1-quarto-com-academia-itaim-bibi-zona-sul-sao-paulo-sp-70m2-id-2923004977/) |
+| Itaim Bibi | 125 m² | R$ 11.895/mês | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895841022) |
 | Jardim Paulista | 122 m² | R$ 11.900/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-academia-jardim-paulista-zona-sul-sao-paulo-sp-122m2-id-2928291502/) |
 | Jardim Paulista | 72 m² | R$ 11.900/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-mobiliado-jardim-paulista-zona-sul-sao-paulo-sp-72m2-id-2928158318/) |
 | Jardim Paulista | 122 m² | R$ 11.900/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-mobiliado-jardim-paulista-zona-sul-sao-paulo-sp-122m2-id-2926732947/) |
