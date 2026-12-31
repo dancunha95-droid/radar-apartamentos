@@ -834,8 +834,8 @@
   "rent_basis": "total",
   "groups": {
    "aluguel|Jardim Paulista": {
-    "n": 938,
-    "ppm2": 101.62,
+    "n": 936,
+    "ppm2": 101.75,
     "price": 12500
    },
    "aluguel|Outros na área": {
@@ -849,7 +849,7 @@
     "price": 16000
    },
    "aluguel|Itaim Bibi": {
-    "n": 789,
+    "n": 785,
     "ppm2": 122.88,
     "price": 15000
    }
